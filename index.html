@@ -1,0 +1,220 @@
+name: 안전도구모음 갱신 및 배포
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 22 * * *' # 한국시간 매일 오전 7:17에 실행 요청
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: safety-tools-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 공식 목록 수집
+        env:
+          LAW_OC: ${{ secrets.LAW_OC }}
+        shell: bash
+        run: |
+          mkdir -p _site
+          cp index.html _site/index.html
+          python3 - <<'PY'
+          import json
+          import os
+          import time
+          from datetime import date, datetime, timezone
+          from pathlib import Path
+          from urllib.error import HTTPError, URLError
+          from urllib.parse import urlencode, urljoin, urlsplit
+          from urllib.request import Request, urlopen
+          from xml.etree import ElementTree as ET
+
+          ENDPOINT = "https://www.law.go.kr/DRF/lawSearch.do"
+          LAW_HOME = "https://www.law.go.kr/"
+          output = Path("_site/data.json")
+
+          def write(payload):
+              output.write_text(
+                  json.dumps(payload, ensure_ascii=False, indent=2),
+                  encoding="utf-8",
+              )
+
+          oc = os.environ.get("LAW_OC", "").strip()
+          if not oc:
+              write({"state": "setup", "records": []})
+              print("LAW_OC 미등록: 기존 자료만 있는 화면을 배포합니다.")
+              raise SystemExit(0)
+
+          def text(node, *names):
+              for name in names:
+                  value = (node.findtext(name) or "").strip()
+                  if value:
+                      return value
+              return ""
+
+          def get_page(target, query):
+              params = urlencode({
+                  "OC": oc, "target": target, "type": "XML",
+                  "query": query, "display": 20, "page": 1,
+              })
+              request = Request(
+                  ENDPOINT + "?" + params,
+                  headers={"User-Agent": "SafetyToolsPages/1.0"},
+              )
+              for attempt in range(3):
+                  try:
+                      with urlopen(request, timeout=25) as response:
+                          root = ET.fromstring(response.read(3_000_001))
+                      break
+                  except HTTPError as exc:
+                      if exc.code not in (429, 500, 502, 503, 504) or attempt == 2:
+                          raise RuntimeError(f"API HTTP 오류 {exc.code}") from None
+                  except (URLError, TimeoutError):
+                      if attempt == 2:
+                          raise RuntimeError("API 연결 또는 응답 시간 초과") from None
+                  except ET.ParseError:
+                      raise RuntimeError("API가 올바른 XML을 반환하지 않았습니다.") from None
+                  time.sleep(2 ** attempt)
+
+              for node in root.iter():
+                  node.tag = node.tag.rsplit("}", 1)[-1]
+              total = text(root, "totalCnt", "totalCount")
+              if not total.isdigit():
+                  raise RuntimeError(
+                      "API 응답에 결과 건수가 없습니다. 이용 승인과 대상 API 권한을 확인하세요."
+                  )
+              return root, int(total)
+
+          def result_rows(root, total, *title_fields):
+              rows = [node for node in root.iter() if text(node, *title_fields)]
+              if total and not rows:
+                  raise RuntimeError("API 결과 필드가 예상과 달라 기존 배포를 유지합니다.")
+              return rows
+
+          def ymd(value):
+              digits = value.replace("-", "").replace(".", "").replace(" ", "")
+              if len(digits) == 8 and digits.isascii() and digits.isdigit():
+                  try:
+                      return date(int(digits[:4]), int(digits[4:6]), int(digits[6:])).isoformat()
+                  except ValueError:
+                      pass
+              return ""
+
+          def official_page(raw):
+              if not raw:
+                  return ""
+              url = urljoin(LAW_HOME, raw.replace("&amp;", "&"))
+              parts = urlsplit(url)
+              if (
+                  parts.scheme in ("http", "https")
+                  and parts.netloc in ("law.go.kr", "www.law.go.kr")
+                  and parts.path.startswith("/LSW/")
+                  and oc not in parts.query
+              ):
+                  return parts._replace(scheme="https").geturl()
+              return ""
+
+          laws = (
+              "산업안전보건법",
+              "산업안전보건법 시행령",
+              "산업안전보건법 시행규칙",
+              "산업안전보건기준에 관한 규칙",
+          )
+          law_title = ("법령명한글", "법령명_한글", "법령명")
+          news = {}
+
+          for name in laws:
+              root, total = get_page("law", name)
+              matched = 0
+              for row in result_rows(root, total, *law_title):
+                  title = text(row, *law_title)
+                  if title != name:
+                      continue
+                  promulgated = ymd(text(row, "공포일자", "공포일"))
+                  effective = ymd(text(row, "시행일자", "시행일"))
+                  serial = text(row, "법령일련번호", "법령일련번호(MST)")
+                  number = text(row, "공포번호")
+                  kind = text(row, "제개정구분명", "제개정구분")
+                  if not promulgated and not effective:
+                      continue
+                  matched += 1
+                  href = official_page(text(row, "법령상세링크"))
+                  if not href and serial.isascii() and serial.isdigit():
+                      href = LAW_HOME + "LSW/lsInfoP.do?" + urlencode({"lsiSeq": serial})
+                  if not href:
+                      from urllib.parse import quote
+                      href = LAW_HOME + "법령/" + quote(name, safe="")
+                  meta = " · ".join(filter(None, [
+                      "공포 " + promulgated if promulgated else "",
+                      "시행 " + effective if effective else "",
+                      "공포번호 " + number if number else "",
+                      kind,
+                  ]))
+                  news[(title, promulgated, effective, number)] = {
+                      "tab": "news", "category": "법령 목록", "title": title,
+                      "effective": effective, "meta": meta,
+                      "summary": "공포일·시행일은 공식 목록 기준입니다. 개별 조문과 부칙을 확인하세요.",
+                      "links": [["법령·개정문 확인", href]],
+                  }
+              if not matched:
+                  raise RuntimeError(f"'{name}'의 정확한 이름과 날짜가 있는 결과를 찾지 못했습니다.")
+
+          qa = {}
+          qa_title = ("안건명", "법령해석명", "법령해석례명", "제목")
+          for keyword in ("산업안전보건법", "위험성평가", "안전보건교육"):
+              root, total = get_page("cgmExpcMoel", keyword)
+              for row in result_rows(root, total, *qa_title):
+                  title = text(row, *qa_title)
+                  number = text(row, "안건번호", "문서번호", "해석번호")
+                  day = ymd(text(row, "해석일자", "회신일자", "해석일", "등록일자"))
+                  serial = text(row, "법령해석례일련번호", "법령해석일련번호", "안건일련번호")
+                  href = official_page(text(
+                      row, "법령해석례상세링크", "법령해석상세링크", "상세링크",
+                  ))
+                  meta = " · ".join(filter(None, [
+                      "고용노동부 법령해석", number, day,
+                  ]))
+                  if href:
+                      links = [["공식 해석 원문", href]]
+                  else:
+                      links = [["국가법령정보센터에서 제목·안건번호 검색", LAW_HOME]]
+                  key = ("id", serial) if serial else ("text", title, number, day)
+                  qa[key] = (day, {
+                      "tab": "qa", "category": "고용노동부 법령해석",
+                      "title": title, "meta": meta, "links": links,
+                  })
+
+          records = [record for _, record in sorted(
+              qa.values(), key=lambda item: item[0], reverse=True,
+          )] + [news[key] for key in sorted(
+              news, key=lambda key: (key[1], key[2]), reverse=True,
+          )]
+          write({
+              "state": "ok",
+              "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+              "records": records,
+          })
+          print(f"수집 완료: 법령해석 {len(qa)}건, 법령 목록 {len(news)}건")
+          PY
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: GitHub Pages 배포
+        id: deploy
+        uses: actions/deploy-pages@v4
