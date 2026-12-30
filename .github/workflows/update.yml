@@ -3,7 +3,7 @@ name: 안전도구모음 갱신 및 배포
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 22 * * *' # 한국시간 매일 오전 7시 17분
+    - cron: '17 22 * * *'
 
 permissions:
   contents: read
@@ -15,17 +15,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
 
-      - name: 공식 목록 수집
+      - name: 개정 내용과 회시 수집
         env:
           LAW_OC: ${{ secrets.LAW_OC }}
         run: |
@@ -35,151 +33,278 @@ jobs:
           python3 - <<'PY'
           import json
           import os
-          from datetime import datetime, timezone
+          import re
+          import time
+          from datetime import date, datetime, timezone
           from pathlib import Path
-          from urllib.parse import quote, urlencode
-          from urllib.request import urlopen
+          from urllib.error import HTTPError
+          from urllib.parse import urlencode, urljoin, urlsplit, parse_qs
+          from urllib.request import Request, urlopen
           from xml.etree import ElementTree as ET
+          from zoneinfo import ZoneInfo
 
           HOME = "https://www.law.go.kr/"
-          ENDPOINT = HOME + "DRF/lawSearch.do"
+          PUBLIC_DATA = "https://mudd95.github.io/safetylibrary/data.json"
+          START = date(2026, 12, 30)
+          NOW = datetime.now(timezone.utc)
+          TODAY = NOW.astimezone(ZoneInfo("Asia/Seoul")).date()
           OC = os.environ.get("LAW_OC", "").strip()
+          FORMAT = "amendment-v1"
+          LAWS = (
+              "산업안전보건법", "산업안전보건법 시행령",
+              "산업안전보건법 시행규칙", "산업안전보건기준에 관한 규칙",
+          )
+          LIMIT = 5_000_000
 
-          def save(state, records, updated_at=None):
-              data = {"state": state, "records": records}
-              if updated_at:
-                  data["updatedAt"] = updated_at
+          def save(payload):
               Path("_site/data.json").write_text(
-                  json.dumps(data, ensure_ascii=False, indent=2),
-                  encoding="utf-8",
+                  json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
               )
 
           if not OC:
-              save("setup", [])
-              print("LAW_OC 미등록: 기존 자료 화면만 배포합니다.")
-              raise SystemExit(0)
+              raise SystemExit("LAW_OC 미등록: 기존 게시 화면을 유지합니다.")
 
-          def text(node, *names):
-              for name in names:
-                  value = (node.findtext(name) or "").strip()
-                  if value:
-                      return value
-              return ""
+          def get(url):
+              req = Request(url, headers={"User-Agent": "SafetyLibraryPages/1.0"})
+              with urlopen(req, timeout=25) as response:
+                  raw = response.read(LIMIT + 1)
+              if len(raw) > LIMIT:
+                  raise ValueError("응답 크기 초과")
+              return raw
 
-          def formatted_date(value):
-              digits = value.replace("-", "").replace(".", "").replace(" ", "")
-              if len(digits) == 8 and digits.isascii() and digits.isdigit():
-                  try:
-                      return datetime.strptime(digits, "%Y%m%d").date().isoformat()
-                  except ValueError:
-                      pass
-              return ""
-
-          def get_rows(target, query, sort, title_fields):
-              params = urlencode({
-                  "OC": OC, "target": target, "type": "XML",
-                  "query": query, "sort": sort, "display": 20, "page": 1,
-              })
+          def api(file, **params):
+              time.sleep(0.8)
               try:
-                  with urlopen(ENDPOINT + "?" + params, timeout=25) as response:
-                      payload = response.read(3_000_001)
-                  if len(payload) > 3_000_000:
-                      raise ValueError("응답 크기 초과")
-                  root = ET.fromstring(payload)
+                  raw = get(HOME + "DRF/" + file + "?" + urlencode(
+                      {"OC": OC, "type": "XML", **params}
+                  ))
+                  root = ET.fromstring(raw)
               except Exception:
-                  raise SystemExit(f"API 요청 또는 XML 처리 실패: {target} / {query}") from None
-
+                  raise RuntimeError("법제처 API 응답 실패: " + params["target"]) from None
               for node in root.iter():
                   node.tag = node.tag.rsplit("}", 1)[-1]
+              return root
 
-              total = text(root, "totalCnt", "totalCount")
-              if not total.isdigit():
-                  raise SystemExit(f"API 결과 건수 확인 실패: {target} / {query}. OC와 조회 권한을 확인하세요.")
-              rows = [node for node in root.iter() if text(node, *title_fields)]
-              if int(total) and not rows:
-                  raise SystemExit(f"API 결과 항목을 읽지 못했습니다: {target} / {query}")
-              return rows
+          def val(node, *fields):
+              for field in fields:
+                  item = node.find(field)
+                  if item is not None:
+                      value = "".join(item.itertext()).strip()
+                      if value:
+                          return value
+              return ""
 
-          laws = (
-              "산업안전보건법",
-              "산업안전보건법 시행령",
-              "산업안전보건법 시행규칙",
-              "산업안전보건기준에 관한 규칙",
-          )
-          law_title = ("법령명한글", "법령명_한글", "법령명")
-          news = {}
+          def as_date(value):
+              value = re.sub(r"[-.\s]", "", value)
+              try:
+                  if re.fullmatch(r"[0-9]{8}", value):
+                      return datetime.strptime(value, "%Y%m%d").date()
+              except ValueError:
+                  pass
+              return None
 
-          for name in laws:
-              matched = False
-              for row in get_rows("law", name, "ddes", law_title):
-                  if text(row, *law_title) != name:
-                      continue
-                  announced = formatted_date(text(row, "공포일자", "공포일"))
-                  effective = formatted_date(text(row, "시행일자", "시행일"))
-                  if not announced and not effective:
-                      continue
-                  matched = True
-                  number = text(row, "공포번호")
-                  serial = text(row, "법령일련번호")
-                  kind = text(row, "제개정구분명")
-                  if serial.isascii() and serial.isdigit():
-                      href = HOME + "LSW/lsInfoP.do?lsiSeq=" + serial
-                  else:
-                      href = HOME + "법령/" + quote(name, safe="")
-                  news[(name, announced, effective, number)] = {
-                      "tab": "news",
-                      "category": "법령 목록",
-                      "title": name,
-                      "effective": effective,
-                      "meta": " · ".join(filter(None, [
-                          "공포 " + announced if announced else "",
-                          "시행 " + effective if effective else "",
-                          "공포번호 " + number if number else "",
-                          kind,
-                      ])),
-                      "summary": "공식 법령 목록에서 수집한 정보입니다. 개별 조문과 부칙은 원문을 확인하세요.",
-                      "links": [["법령 원문 확인", href]],
-                  }
-              if not matched:
-                  raise SystemExit(f"법령명과 날짜가 일치하는 결과가 없습니다: {name}")
+          def listing(target, query, fields, **options):
+              page = 1
+              size = 20
+              while True:
+                  root = api("lawSearch.do", target=target, query=query,
+                             sort="ddes", display=size, page=page, **options)
+                  total = val(root, "totalCnt", "totalCount")
+                  if not total.isdecimal():
+                      raise RuntimeError(f"목록 응답 확인 실패: {target} / {query}. 목록 XML 권한을 확인하세요.")
+                  rows = [r for r in root if val(r, *fields)]
+                  if int(total) > (page - 1) * size and not rows:
+                      raise RuntimeError(f"목록에 표시할 항목을 읽지 못했습니다: {query}")
+                  yield from rows
+                  if target == "moelCgmExpc" or page * size >= int(total):
+                      return
+                  if page >= 10:
+                      raise RuntimeError(f"법령 목록 조회 한도 초과: {query}")
+                  page += 1
 
-          qa_title = ("안건명", "법령해석명", "법령해석례명", "제목")
+          def previous_records():
+              try:
+                  data = json.loads(get(PUBLIC_DATA + "?check=" + str(int(NOW.timestamp()))))
+              except HTTPError as exc:
+                  if exc.code == 404:
+                      return []
+                  raise RuntimeError("이전 게시 자료를 읽지 못했습니다.") from None
+              except Exception:
+                  raise RuntimeError("이전 게시 자료를 읽지 못했습니다.") from None
+              if not isinstance(data, dict):
+                  raise RuntimeError("이전 게시 자료의 형식이 다릅니다.")
+              if data.get("format") != FORMAT:
+                  return []
+              records = data.get("records")
+              if not isinstance(records, list):
+                  raise RuntimeError("이전 개정 카드 목록을 읽지 못했습니다.")
+              return [r for r in records if isinstance(r, dict)
+                      and r.get("format") == "amendment"
+                      and isinstance(r.get("version"), str)
+                      and isinstance(r.get("promulgated"), str)]
+
+          def clean(value):
+              value = re.sub(r"<br\s*/?>", "\n", value, flags=re.I)
+              return "\n".join(line.strip() for line in value.splitlines() if line.strip())
+
+          def official_sections(reason):
+              heading = re.compile(
+                  r"(?m)^[ \t]*(?:[◇◆]\s*)?(?:제[·ㆍ]?\s*)?"
+                  r"(개정이유|제정이유|주요\s*내용)\s*(?:[：:]|\s*$)"
+              )
+              headings = list(heading.finditer(reason))
+              if not headings:
+                  return reason
+              for i, match in enumerate(headings):
+                  if re.sub(r"\s", "", match[1]) == "주요내용":
+                      end = headings[i+1].start() if i+1 < len(headings) else len(reason)
+                      section = reason[match.end():end].strip()
+                      if section:
+                          return section
+              match = headings[0]
+              end = headings[1].start() if len(headings) > 1 else len(reason)
+              return reason[match.end():end].strip()
+
+          def shorten(text, limit):
+              return text if len(text) <= limit else text[:limit].rstrip() + "…"
+
+          def make_cards(body, name, kind, meta, version, serial, announced):
+              official_reason = clean(val(body, "제개정이유/제개정이유내용", ".//제개정이유내용"))
+              official_edit = clean(val(body, "개정문/개정문내용", ".//개정문내용"))
+              label = "공식 제·개정이유"
+              if kind.startswith("타법"):
+                  # 타법개정의 전체 이유를 대상 법령의 변경 내용으로 오인하지 않도록
+                  # 개정문에서 대상 법령 이름이 붙은 조항만 사용합니다.
+                  heading = re.compile(
+                      r"(?m)^[ \t]*제[0-9]+조(?:의[0-9]+)?\s*\(\s*"
+                      + re.escape(name) + r"\s*의\s*(?:일부개정|개정|폐지)\s*\)"
+                  )
+                  match = heading.search(official_edit)
+                  if not match:
+                      return []
+                  text = official_edit[match.end():]
+                  end = re.search(r"(?m)^[ \t]*제[0-9]+조(?:의[0-9]+)?\s*\(|^[ \t]*부\s*칙\b", text)
+                  text = (text[:end.start()] if end else text).strip()
+                  label = "대상 법령의 공식 개정문"
+              else:
+                  text = official_sections(official_reason)
+              if len(re.sub(r"\s+", "", text)) < 15:
+                  return []
+
+              link = HOME + "LSW/lsInfoP.do?" + urlencode(
+                  {"lsiSeq": serial, "viewCls": "lsRvsDocInfoR"}
+              )
+              points = list(re.finditer(r"(?m)^([가-하])\.\s+([^\n]+)", text))
+              parts = []
+              if points and points[0][1] == "가":
+                  for i, point in enumerate(points[:8]):
+                      end = points[i+1].start() if i+1 < len(points) and i < 7 else len(text)
+                      section = text[point.start():end].strip()
+                      parts.append((shorten(point[2].strip(), 90), section))
+              else:
+                  first = re.sub(r"\s+", " ", text.splitlines()[0]).strip(" ◇◆○-")
+                  parts.append((shorten(first, 76), text))
+
+              return [{
+                  "tab": "news", "format": "amendment", "version": version,
+                  "promulgated": announced.isoformat(), "title": title,
+                  "category": name, "meta": name + " · " + meta,
+                  "summary": label + "\n" + shorten(section, 450),
+                  "detail": label + "\n" + shorten(section, 4500) if len(section) > 450 else "",
+                  "links": [["공식 개정문·부칙 확인", link]],
+              } for title, section in parts if title and section]
+
+          current = {}
+          for r in previous_records():
+              current.setdefault(r["version"], []).append(r)
+
+          skipped = 0
+          visited = set()
+          law_fields = ("법령명한글", "법령명_한글", "법령명")
+          if TODAY >= START:
+              day_range = f"{START:%Y%m%d}~{TODAY:%Y%m%d}"
+              for name in LAWS:
+                  for row in listing("law", name, law_fields, ancYd=day_range):
+                      if val(row, *law_fields) != name:
+                          continue
+                      announced = as_date(val(row, "공포일자", "공포일"))
+                      if not announced or not START <= announced <= TODAY:
+                          continue
+                      effective = as_date(val(row, "시행일자", "시행일"))
+                      number = val(row, "공포번호")
+                      serial = val(row, "법령일련번호")
+                      kind = val(row, "제개정구분명", "제개정구분")
+                      if not re.fullmatch(r"[0-9]+", serial):
+                          raise RuntimeError(f"법령 버전 번호를 읽지 못했습니다: {name}")
+                      version = "|".join([name, announced.isoformat(), number or serial])
+                      if version in current or version in visited:
+                          continue
+                      visited.add(version)
+
+                      try:
+                          body = api("lawService.do", target="law", MST=serial)
+                      except RuntimeError:
+                          raise RuntimeError(f"본문 XML 조회 실패: {name}. 법제처 신청 내역을 확인하세요.") from None
+                      info = body.find("기본정보")
+                      if (info is None or val(info, *law_fields) != name
+                          or as_date(val(info, "공포일자")) != announced
+                          or (number and val(info, "공포번호").lstrip("0") != number.lstrip("0"))):
+                          raise RuntimeError(f"법령 본문을 확인하지 못했습니다: {name}. 본문 XML 권한과 응답 형식을 확인하세요.")
+                      meta = " · ".join(filter(None, [
+                          f"공포 {announced}", f"목록상 시행 {effective}" if effective else "",
+                          f"공포번호 {number}" if number else "", kind,
+                      ]))
+                      cards = make_cards(body, name, kind, meta, version, serial, announced)
+                      if cards:
+                          current[version] = cards
+                      else:
+                          skipped += 1
+                          print(f"카드 제외: {name} / {announced} / 공식 주요내용을 특정하지 못함")
+
           qa = {}
-
+          qa_fields = ("안건명", "법령해석명", "법령해석례명")
           for keyword in ("산업안전보건법", "위험성평가", "안전보건교육"):
-              for row in get_rows("moelCgmExpc", keyword, "ddes", qa_title):
-                  title = text(row, *qa_title)
-                  number = text(row, "안건번호", "문서번호")
-                  day = formatted_date(text(row, "해석일자", "회신일자"))
-                  serial = text(row, "법령해석일련번호", "법령해석례일련번호")
-                  if title and len(title) < 1000:
-                      href = HOME + "중앙부처1차해석/" + quote(title, safe="")
-                      links = [["국가법령정보센터에서 안건명으로 열기", href],
-                               ["국가법령정보센터에서 직접 검색", HOME]]
+              for row in listing("moelCgmExpc", keyword, qa_fields):
+                  title = val(row, *qa_fields)
+                  number = val(row, "안건번호", "문서번호")
+                  day = as_date(val(row, "해석일자", "회신일자"))
+                  serial = val(row, "법령해석일련번호", "법령해석례일련번호")
+                  key = serial or (title, number, day)
+                  raw = val(row, "법령해석상세링크", "법령해석례상세링크", "상세링크")
+                  url = urlsplit(urljoin(HOME, raw.replace("&amp;", "&")))
+                  if (url.scheme in ("http", "https")
+                      and url.netloc in ("www.law.go.kr", "law.go.kr")
+                      and url.path.startswith("/LSW/")
+                      and not any(k.lower() == "oc" for k in parse_qs(url.query))
+                      and OC not in url.query):
+                      link = ["국가법령정보센터 원문 확인", url._replace(scheme="https").geturl()]
                   else:
-                      links = [["국가법령정보센터에서 직접 검색", HOME]]
-                  key = ("id", serial) if serial else ("text", title, number, day)
-                  qa[key] = (day, {
-                      "tab": "qa",
-                      "category": "고용노동부 법령해석",
-                      "title": title,
-                      "meta": " · ".join(filter(None, ["고용노동부 법령해석", number, day])),
-                      "links": links,
+                      link = ["국가법령정보센터에서 안건명 검색", HOME]
+                  qa[key] = (day or date.min, {
+                      "tab": "qa", "title": title, "category": "고용노동부 법령해석",
+                      "meta": " · ".join(filter(None, ["고용노동부 법령해석", number, str(day or "")])),
+                      "links": [link],
                   })
 
-          records = [
-              record for _, record in sorted(qa.values(), key=lambda item: item[0], reverse=True)
-          ] + [
-              news[key] for key in sorted(news, key=lambda key: (key[1], key[2]), reverse=True)
-          ]
-          save("ok", records, datetime.now(timezone.utc).isoformat(timespec="seconds"))
-          print(f"수집 완료: 법령해석 {len(qa)}건, 법령 목록 {len(news)}건")
+          groups = sorted(current.values(), key=lambda group: group[0]["promulgated"], reverse=True)
+          news = [card for group in groups[:100] for card in group]
+          qas = [item for _, item in sorted(qa.values(), key=lambda x: x[0], reverse=True)]
+          save({"state": "ok", "format": FORMAT, "updatedAt": NOW.isoformat(timespec="seconds"),
+                "skipped": skipped, "records": news + qas})
+          print(f"수집 완료: 개정 공포 {len(groups[:100])}건 / 개정 카드 {len(news)}건 / 회시 {len(qas)}건 / 제외 {skipped}건")
           PY
 
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - name: GitHub Pages 배포
         id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
