@@ -11,31 +11,31 @@
 [hidden]{display:none!important}
 body{margin:0;color:var(--ink);background:#eff5f5;word-break:keep-all;overflow-wrap:anywhere}
 .wrap{width:min(1080px,calc(100% - 40px));margin:auto}
-header{background:#fff;border-bottom:1px solid var(--line)}
+header{background:white;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;min-height:60px;padding:8px 0}
 .brand strong{display:inline-flex;align-items:center;gap:9px}
 .mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#103b3e;color:var(--mint)}
 .brand small{color:var(--muted)}
-.hero{position:relative;isolation:isolate;overflow:hidden;margin:26px 0 18px;padding:clamp(22px,5vw,52px);border:1px solid #286061;border-radius:24px;background:linear-gradient(115deg,#102633 20%,#153d48 73%,#115c53);color:#fff;box-shadow:0 16px 36px #10263326}
+.hero{position:relative;isolation:isolate;overflow:hidden;margin:26px 0 18px;padding:clamp(22px,5vw,52px);border:1px solid #286061;border-radius:24px;background:linear-gradient(115deg,#102633 20%,#153d48 73%,#115c53);color:white;box-shadow:0 16px 36px #10263326}
 .hero::after{content:"";position:absolute;z-index:-1;top:-225px;right:-120px;width:470px;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 22px,#a2f4d630 23px 24px);pointer-events:none}
 .hero p{margin:5px 0}
 .kicker{color:var(--mint);font-size:.82rem;font-weight:750;letter-spacing:.05em}
 h1{margin:5px 0 10px;font-size:clamp(2.1rem,7vw,4rem);line-height:1.1;letter-spacing:-.07em}
 #update{display:inline-block;margin-top:15px;padding:6px 10px;border:1px solid #a2f4d66a;border-radius:9px;background:#10263388;color:#e0faee;font-size:.82rem}
-.visits{display:flex;align-items:center;min-height:20px;margin-top:9px;font-size:.78rem;color:#e0faee}
+.visits{margin-top:9px;color:#e0faee;font-size:.78rem}
 .visits img{display:block;height:20px;max-width:100%}
 .tabs{display:inline-grid;grid-template-columns:auto auto auto;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:#e2eded}
 button,input,select,textarea{font:inherit}
 button,input,select{min-height:44px}
-button{padding:6px 12px;border:1px solid #b8cece;border-radius:10px;background:#fff;color:var(--ink);font-size:.875rem;font-weight:700;cursor:pointer}
+button{padding:6px 12px;border:1px solid #b8cece;border-radius:10px;background:white;color:var(--ink);font-size:.875rem;font-weight:700;cursor:pointer}
 button:disabled{opacity:.5;cursor:default}
 .tabs button{background:transparent;border-color:transparent}
-.tabs button[aria-pressed=true]{background:#fff;border-color:#c7dddd;color:var(--green)}
-.panel{margin:12px 0;padding:clamp(14px,3vw,25px);border:1px solid var(--line);border-radius:18px;background:#fff}
+.tabs button[aria-pressed=true]{background:white;border-color:#c7dddd;color:var(--green)}
+.panel{margin:12px 0;padding:clamp(14px,3vw,25px);border:1px solid var(--line);border-radius:18px;background:white}
 h2{margin:0 0 9px;font-size:1.25rem}
 .tools{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
 input,select,textarea{width:100%;min-width:0;padding:8px 11px;border:1px solid #b8cece;border-radius:10px;background:#f8fbfb;color:var(--ink);font-size:16px}
-#copy{background:#0d5447;color:#fff;border-color:#0d5447}
+#copy{background:#0d5447;color:white;border-color:#0d5447}
 #law-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:12px}
 #law-tools select{width:auto;max-width:100%}
 #notice,#count,.meta{color:var(--muted);font-size:.85rem}
@@ -49,20 +49,22 @@ h3{margin:8px 0 5px;font-size:1.08rem;line-height:1.4}
 .card p{margin:5px 0}
 .text{white-space:pre-wrap}
 a,summary{color:var(--green);text-underline-offset:3px}
-summary,.links a{min-height:44px}
-summary{padding:10px 0;font-weight:700;cursor:pointer}
+details{margin-top:10px;padding:0 11px;border:1px solid #cfe2dc;border-radius:10px;background:#f2f9f6}
+summary{min-height:44px;padding:10px 0;font-weight:700;cursor:pointer}
+details[open]{padding-bottom:10px}
+.article-block{margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+.article-block h4{margin:0 0 5px;font-size:.98rem}
 .links{display:flex;flex-wrap:wrap;gap:0 14px;font-size:.88rem}
-.links a{display:inline-flex;align-items:center}
+.links a{display:inline-flex;align-items:center;min-height:44px}
 #more{display:block;margin:12px auto 0}
 #share{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#f6fbf9}
+#copy-status{margin:0 0 6px}
 textarea{display:block;min-height:130px;margin-top:5px;resize:vertical}
 footer{padding:5px 0 calc(18px + env(safe-area-inset-bottom));color:var(--muted);font-size:.85rem}
 :focus-visible{outline:3px solid #087458;outline-offset:3px}
-@media(hover:hover){.card:hover{border-color:#91b9ad}}
 @media(max-width:650px){
   .wrap{width:calc(100% - 26px)}
   .hero{margin-top:14px;border-radius:18px}
-  .hero::after{opacity:.55}
   .tabs{display:grid;grid-template-columns:minmax(0,1.45fr) repeat(2,minmax(0,1fr))}
   .tabs button{padding-inline:4px;font-size:.8rem}
   .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -78,14 +80,13 @@ footer{padding:5px 0 calc(18px + env(safe-area-inset-bottom));color:var(--muted)
     <small>산업안전보건 실무 자료실</small>
   </div>
 </header>
-
 <main class="wrap">
   <section class="hero" aria-labelledby="hero-title">
     <p class="kicker">안전보건 자료 브리핑</p>
     <h1 id="hero-title">안전도구모음</h1>
     <p>바뀐 법령 내용을 확인하고, 필요한 회시와 조문을 찾아보세요.</p>
     <p id="update" role="status">자동 갱신 자료를 확인하는 중입니다.</p>
-    <div class="visits" id="visits" hidden></div>
+    <div id="visits" class="visits" hidden></div>
   </section>
 
   <nav class="tabs" aria-label="자료 메뉴">
@@ -114,7 +115,7 @@ footer{padding:5px 0 calc(18px + env(safe-area-inset-bottom));color:var(--muted)
     </div>
     <div id="cards" class="cards"></div>
     <button id="more" type="button" hidden>결과 더 보기</button>
-    <noscript><p>자료 검색을 사용하려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+    <noscript><p>자료를 검색하려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
   </section>
 
   <footer>
@@ -126,26 +127,21 @@ footer{padding:5px 0 calc(18px + env(safe-area-inset-bottom));color:var(--muted)
     </div>
   </footer>
 </main>
-
 <script>
 'use strict';
 
 const $ = id => document.getElementById(id);
-const labels = {news:'관계법령 개정소식',qa:'회시 찾기',articles:'조문검색'};
+const labels = {news:'관계법령 개정소식', qa:'회시 찾기', articles:'조문검색'};
 const hints = {
-  news:'예: 공시, 위험성평가',
+  news:'예: 공시, 위험성평가, 제36조',
   qa:'예: 안전보건교육, 위험성평가',
   articles:'예: 제4조, 제10조의2, 안전보건관리체계'
 };
 const names = [
-  '산업안전보건법',
-  '산업안전보건법 시행령',
-  '산업안전보건법 시행규칙',
-  '산업안전보건기준에 관한 규칙',
-  '중대재해 처벌 등에 관한 법률',
+  '산업안전보건법', '산업안전보건법 시행령', '산업안전보건법 시행규칙',
+  '산업안전보건기준에 관한 규칙', '중대재해 처벌 등에 관한 법률',
   '중대재해 처벌 등에 관한 법률 시행령'
 ];
-
 const home = 'https://www.law.go.kr/';
 const lawURL = name => home + '법령/' + encodeURIComponent(name.replace(/\s+/g,''));
 const amendment = home + 'LSW/lsRvsDocListP.do?chrClsCd=010202&lsId=001766&lsRvsGubun=all';
@@ -153,18 +149,40 @@ const decree = home + 'LSW/lsInfoP.do?lsiSeq=288347&viewCls=lsRvsDocInfoR';
 const moelNews = 'https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19675';
 
 const archive = [
-  ['안전보건공시','안전보건 현황 공시제 도입','공시 대상, 공시 항목과 실제 제출 일정은 관련 법령과 공식 안내를 함께 확인하세요.','산업안전보건법 제10조의2',[['고용노동부 안내',moelNews]]],
-  ['노동자 참여','명예산업안전감독관 위촉 및 감독 참여','근로자대표 추천, 위촉 및 사업장 감독 참여에 관한 규정과 예외를 확인하세요.','산업안전보건법 제23조',[]],
-  ['위험성평가','위험성평가 절차와 근로자 알림 규정 개정','근로자대표 참여, 근로자 알림, 개선대책 수립·이행 및 적용 시점을 확인하세요.','산업안전보건법 제36조 · 부칙 제2조',[]],
-  ['위험성평가','위험성평가 과태료, 2027년·2028년 단계 적용','사업장 규모와 건설업 공사금액 기준은 부칙과 별표 35를 확인하세요.','법률 제21374호 · 시행령 제36540호',[['시행령 개정문·별표',decree]]],
-  ['재해조사','일부 산업재해 원인조사·개선계획 규정 적용','재해 발생일에 따른 적용례와 안전보건개선계획 대상 요건을 확인하세요.','산업안전보건법 제49조·제56조 · 부칙 제3조',[['고용노동부 안내',moelNews]]]
-].map(([category,title,summary,meta,links]) => ({
-  tab:'news',category,title,summary,meta:'초판 안내 · ' + meta,
-  links:[['법률 개정문·부칙',amendment],...links]
+  {
+    category:'안전보건공시', title:'안전보건 현황 공시제 도입',
+    summary:'공시 대상, 공시 항목과 실제 제출 일정은 관련 법령과 공식 안내를 함께 확인하세요.',
+    meta:'산업안전보건법 제10조의2', refs:[[0,10,2]], extra:[['고용노동부 안내',moelNews]]
+  },
+  {
+    category:'노동자 참여', title:'명예산업안전감독관 위촉 및 감독 참여',
+    summary:'근로자대표 추천, 위촉 및 사업장 감독 참여에 관한 규정과 예외를 확인하세요.',
+    meta:'산업안전보건법 제23조', refs:[[0,23,0]], extra:[]
+  },
+  {
+    category:'위험성평가', title:'위험성평가 절차와 근로자 알림 규정 개정',
+    summary:'근로자대표 참여, 근로자 알림, 개선대책 수립·이행 및 적용 시점을 확인하세요.',
+    meta:'산업안전보건법 제36조 · 부칙 제2조', refs:[[0,36,0]], extra:[]
+  },
+  {
+    category:'위험성평가', title:'위험성평가 과태료, 2027년·2028년 단계 적용',
+    summary:'사업장 규모와 건설업 공사금액 기준은 부칙과 별표 35를 확인하세요.',
+    meta:'법률 제21374호 · 시행령 제36540호', refs:[[0,175,0]],
+    extra:[['시행령 개정문·별표',decree]]
+  },
+  {
+    category:'재해조사', title:'일부 산업재해 원인조사·개선계획 규정 적용',
+    summary:'재해 발생일에 따른 적용례와 안전보건개선계획 대상 요건을 확인하세요.',
+    meta:'산업안전보건법 제49조·제56조 · 부칙 제3조',
+    refs:[[0,49,0],[0,56,0]], extra:[['고용노동부 안내',moelNews]]
+  }
+].map(({extra,...row}) => ({
+  ...row, tab:'news', meta:'초판 안내 · ' + row.meta,
+  links:[['법률 개정문·부칙',amendment],...extra]
 }));
 
 archive.push({
-  tab:'qa',category:'회시집',
+  tab:'qa', category:'회시집',
   title:'산업안전보건법 질의회시집 (2022년 5월 발간)',
   summary:'2013~2021년 담당과 회신을 모은 자료집입니다. 첨부 PDF에서 검색할 수 있습니다.',
   links:[['고용노동부 자료와 첨부 PDF','https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20220600122']]
@@ -183,36 +201,12 @@ for (const name of names) {
   $('law-filter').append(option);
 }
 
-function showVisitBadge() {
-  // 실제 게시 주소에서만 집계합니다. 로컬 미리보기는 제외합니다.
-  if (location.hostname !== 'mudd95.github.io' ||
-      !/^\/safetylibrary(?:\/(?:index\.html)?)?$/.test(location.pathname)) return;
-
-  const box = $('visits');
-  const badge = new Image();
-  badge.alt = '사이트 조회 배지: 오늘 / 누적';
-  badge.referrerPolicy = 'no-referrer';
-  badge.addEventListener('error',() => {
-    box.textContent = '조회 수를 불러올 수 없습니다.';
-  },{once:true});
-
-  const params = new URLSearchParams({
-    view:'today-total',
-    label:'조회: 오늘 / 누적',
-    color:'0d6250',
-    labelColor:'153d48'
-  });
-  box.append(badge);
-  box.hidden = false;
-  badge.src = 'https://hits.sh/mudd95.github.io/safetylibrary.svg?' + params.toString();
-}
-
 const tabs = [...document.querySelectorAll('[data-tab]')];
-const activeTab = () => ['qa','articles'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'news';
+const tabFromHash = () => ['qa','articles'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'news';
 const norm = value => String(value ?? '').normalize('NFKC').toLowerCase();
 const compact = value => norm(value).replace(/\s+/g,'');
 const queries = {news:'',qa:'',articles:''};
-let tab = activeTab(), limit = 20, matches = [], records = [], groups = [], feed = null, loading = true;
+let tab = tabFromHash(), limit = 20, matches = [], records = [], groups = [], feed = null, loading = true;
 
 function safeLinks(pairs) {
   const valid = [];
@@ -239,25 +233,62 @@ function addLinks(parent,pairs) {
   if (box.childElementCount) parent.append(box);
 }
 
+function disclosure(label) {
+  const box = el('details');
+  box.append(el('summary',label));
+  return box;
+}
+
+const articleNumber = (number,branch) => `제${number}조${branch ? `의${branch}` : ''}`;
+
+function relatedArticles(refs) {
+  const box = disclosure('관련 조문 펼쳐 보기');
+  box.append(el('p','아래는 조문검색 수집본입니다. 개정 당시 조문과 적용 시점은 카드의 개정문·부칙에서 확인하세요.','meta'));
+
+  for (const [lawIndex,number,branch] of refs) {
+    const name = names[lawIndex];
+    const group = groups.find(g => g.name === name);
+    const article = group?.rows.find(r => r.number === number && r.branch === branch);
+    const section = el('section',undefined,'article-block');
+    section.append(el('h4',`${name} ${article?.title || articleNumber(number,branch)}`));
+
+    if (article) {
+      if (article.meta) section.append(el('p',article.meta,'meta'));
+      section.append(el('p',article.detail,'text'));
+      addLinks(section,article.links);
+    } else {
+      section.append(el('p',loading
+        ? '조문 수집본을 확인하는 중입니다.'
+        : '이 조문을 수집본에서 찾지 못했습니다. 아래 공식 법령 원문에서 확인하세요.','meta'));
+      addLinks(section,[['국가법령정보센터 법령 원문',lawURL(name)]]);
+    }
+    box.append(section);
+  }
+  return box;
+}
+
 function card(row) {
   const node = el('article',undefined,'card');
   const badge = tab === 'articles' ? row.category : row.auto
     ? (tab === 'news' ? '자동 수집 · 개정 내용' : '자동 수집 · 회시')
     : '기본 자료 · ' + row.category;
-  node.append(
-    el('span',badge,row.auto || tab === 'articles' ? 'tag auto' : 'tag'),
-    el('h3',row.title)
-  );
-  if (row.summary) node.append(el('p',row.summary,'text'));
+
+  node.append(el('span',badge,row.auto || tab === 'articles' ? 'tag auto' : 'tag'),el('h3',row.title));
+  if (row.summary && !(tab === 'news' && row.auto)) node.append(el('p',row.summary,'text'));
   if (row.meta) node.append(el('p',row.meta,'meta'));
-  if (row.detail) {
-    const details = el('details');
-    details.append(
-      el('summary',tab === 'articles' ? '조문 펼쳐 보기' : '공식 변경 내용 더 보기'),
-      el('p',row.detail,'text')
-    );
-    node.append(details);
+
+  if (tab === 'news' && row.refs?.length) {
+    node.append(relatedArticles(row.refs));
+  } else {
+    const text = tab === 'news' && row.auto ? row.detail || row.summary : row.detail;
+    if (typeof text === 'string' && text.trim()) {
+      const box = disclosure(tab === 'articles' ? '조문 펼쳐 보기'
+        : tab === 'news' ? '공식 개정 내용 펼쳐 보기' : '내용 펼쳐 보기');
+      box.append(el('p',text,'text'));
+      node.append(box);
+    }
   }
+
   addLinks(node,row.links);
   return node;
 }
@@ -267,7 +298,6 @@ function render() {
   const chosen = $('law-filter').value;
   const selected = chosen ? [chosen] : names;
   const selectedGroups = groups.filter(group => selected.includes(group.name));
-
   $('heading').textContent = labels[tab];
   $('search').placeholder = hints[tab];
   $('law-tools').hidden = !isArticle;
@@ -276,36 +306,32 @@ function render() {
   const notices = [];
   if (isArticle) {
     notices.push('본문 조문만 검색합니다. 부칙·별표·서식은 공식 원문에서 확인하세요.');
-    if (loading) {
-      notices.push('조문을 불러오는 중입니다.');
-    } else {
-      const missing = selected.filter(name => !selectedGroups.some(group => group.name === name));
-      const stale = selectedGroups.filter(group => group.stale).map(group => group.name);
+    if (loading) notices.push('조문을 불러오는 중입니다.');
+    else {
+      const missing = selected.filter(name => !selectedGroups.some(g => g.name === name));
+      const stale = selectedGroups.filter(g => g.stale).map(g => g.name);
       if (missing.length) notices.push('수집본 없음: ' + missing.join(', ') + '.');
       if (stale.length) notices.push('이전 수집본: ' + stale.join(', ') + '.');
     }
   } else if (tab === 'news') {
-    notices.push('자동 확인한 개정 내용은 위에, 초판 주제별 안내는 아래에 표시합니다.');
+    notices.push('기본 자료는 관련 조문을, 자동 수집 카드는 공식 개정 내용 발췌를 펼쳐 볼 수 있습니다.');
     if (feed?.newsIssue) notices.push('일부 개정 조회에 실패했습니다.');
-    if (feed?.skipped) notices.push('대상 법령의 변경 내용을 특정하지 못한 항목은 제외했습니다.');
+    if (feed?.skipped) notices.push('변경 내용을 특정하지 못한 항목은 제외했습니다.');
   } else if (feed?.qaIssue) {
-    notices.push('이번 회시 조회에 실패해 이전에 저장한 자료를 표시합니다.');
+    notices.push('이번 회시 조회에 실패해 확인 가능한 기존 자료를 표시합니다.');
   }
   $('notice').textContent = notices.join(' ');
 
   const query = norm($('search').value).trim();
   const terms = query.split(/\s+/).filter(Boolean);
   const exact = isArticle && compact(query).match(/^(?:제)?(\d{1,4})(?:조)?(?:의(\d{1,2}))?$/);
-  const rows = isArticle
-    ? selectedGroups.flatMap(group => group.rows)
-    : [...records,...archive].filter(row => row.tab === tab);
-
+  const rows = isArticle ? selectedGroups.flatMap(g => g.rows) : [...records,...archive].filter(r => r.tab === tab);
   matches = rows.filter(row => {
     if (exact) return row.number === Number(exact[1]) && row.branch === Number(exact[2] || 0);
-    const text = compact([row.title,row.category,row.alias,row.meta,row.summary,row.detail].join(' '));
+    const refs = (row.refs || []).map(([i,n,b]) => `${names[i]} ${articleNumber(n,b)}`).join(' ');
+    const text = compact([row.title,row.category,row.alias,row.meta,row.summary,row.detail,refs].join(' '));
     return terms.every(term => text.includes(compact(term)));
   });
-
   $('count').textContent = `검색 결과 ${matches.length}건${matches.length > limit ? ` · ${limit}건 표시` : ''}`;
   $('copy').disabled = !matches.length;
   $('more').hidden = matches.length <= limit;
@@ -314,14 +340,13 @@ function render() {
     $('cards').replaceChildren(...matches.slice(0,limit).map(card));
     return;
   }
-  const box = el('div',undefined,'empty');
-  box.append(el('p',isArticle && !rows.length
-    ? (loading ? '잠시만 기다려 주세요.' : '조문 수집본을 사용할 수 없습니다.')
+
+  const empty = el('div',undefined,'empty');
+  empty.append(el('p',isArticle && !rows.length
+    ? (loading ? '조문 자료를 불러오는 중입니다.' : '선택한 법령의 조문 수집본을 사용할 수 없습니다.')
     : '검색 결과가 없습니다. 검색어를 줄이거나 법령 선택을 바꿔 보세요.'));
-  if (isArticle && !rows.length && !loading) {
-    addLinks(box,selected.map(name => [name + ' 원문',lawURL(name)]));
-  }
-  $('cards').replaceChildren(box);
+  if (isArticle && !rows.length && !loading) addLinks(empty,selected.map(name => [name + ' 원문',lawURL(name)]));
+  $('cards').replaceChildren(empty);
 }
 
 function refresh() {
@@ -333,39 +358,30 @@ function refresh() {
 tabs.forEach(button => button.addEventListener('click',() => {
   if (button.dataset.tab !== tab) location.hash = button.dataset.tab;
 }));
-
 addEventListener('hashchange',() => {
-  tab = activeTab();
+  tab = tabFromHash();
   $('search').value = queries[tab];
   refresh();
 });
-
 $('search').addEventListener('input',() => {
   queries[tab] = $('search').value;
   refresh();
 });
-
 $('law-filter').addEventListener('change',refresh);
-
 $('reset').addEventListener('click',() => {
   queries[tab] = $('search').value = '';
   if (tab === 'articles') $('law-filter').value = '';
   refresh();
   $('search').focus();
 });
-
 $('more').addEventListener('click',() => {
   const firstNew = limit;
   limit += 20;
   $('share').hidden = true;
   render();
   const next = $('cards').children[firstNew];
-  if (next) {
-    next.tabIndex = -1;
-    next.focus();
-  }
+  if (next) { next.tabIndex = -1; next.focus(); }
 });
-
 $('copy').addEventListener('click',async () => {
   const shown = matches.slice(0,limit);
   const text = [`[안전도구모음] ${labels[tab]} · 표시된 ${shown.length}건`,
@@ -396,7 +412,6 @@ async function load() {
     }
     if (!response.ok) throw new Error();
     const data = await response.json();
-
     if (data?.state === 'setup') {
       $('update').textContent = '자동 수집 인증값(LAW_OC)이 연결되지 않았습니다.';
       return;
@@ -404,44 +419,62 @@ async function load() {
     if (data?.state !== 'ok' || !Array.isArray(data.records)) throw new Error();
 
     feed = data;
-    records = data.records.filter(row => row && typeof row.title === 'string' &&
-      (row.tab === 'qa' || (row.tab === 'news' && row.format === 'amendment')))
-      .map(row => ({...row,auto:true}));
+    records = data.records.filter(r => r && typeof r.title === 'string' &&
+      (r.tab === 'qa' || (r.tab === 'news' && r.format === 'amendment')))
+      .map(r => ({...r,auto:true}));
 
     if (!Array.isArray(data.articleGroups)) {
-      $('update').textContent = '이전 수집 파일입니다. 조문검색을 연결하려면 6개 법령 수집용 갱신 작업이 필요합니다.';
+      $('update').textContent = '이전 수집 파일입니다. 조문을 보려면 6개 법령을 수집하는 갱신 작업이 필요합니다.';
       return;
     }
 
     groups = names.flatMap(name => {
       const g = data.articleGroups.find(group => group?.name === name && Array.isArray(group.rows));
       if (!g) return [];
-      const rows = g.rows.filter(row => row && Number.isInteger(row.number) &&
-        Number.isInteger(row.branch) && typeof row.title === 'string' && typeof row.detail === 'string')
-        .map(row => ({
-          ...row,category:name,
+      const rows = g.rows.filter(r => r && Number.isInteger(r.number) &&
+        Number.isInteger(r.branch) && typeof r.title === 'string' &&
+        typeof r.detail === 'string' && r.detail.trim()).map(r => ({
+          ...r, category:name,
           alias:name.startsWith('중대재해') ? '중대재해처벌법 중처법' : '',
           meta:[g.effective && '법령 수집본 시행일 ' + g.effective,
-            row.effective && '조문 표시 시행일 ' + row.effective,
+            r.effective && '조문 표시 시행일 ' + r.effective,
             g.checked && '확인일 ' + g.checked,g.stale && '이전 수집본'].filter(Boolean).join(' · '),
-          links:[['국가법령정보센터 원문',g.url || lawURL(name)]]
+          links:[['국가법령정보센터 법령 원문',g.url || lawURL(name)]]
         }));
       return rows.length ? [{name,stale:!!g.stale,rows}] : [];
     });
 
     const time = new Date(data.updatedAt);
-    const stamp = Number.isFinite(time.getTime()) ? new Intl.DateTimeFormat('ko-KR',{
-      dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Seoul'
-    }).format(time) + ' (한국시간)' : '시각 미확인';
-
-    const fresh = groups.filter(group => !group.stale).length;
-    $('update').textContent = `최근 확인 ${stamp} · 조문 갱신 ${fresh}/${names.length}개 · 회시 ${records.filter(row => row.tab === 'qa').length}건`;
+    const stamp = data.updatedAt && Number.isFinite(time.getTime())
+      ? new Intl.DateTimeFormat('ko-KR',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Seoul'}).format(time) + ' (한국시간)'
+      : '시각 미확인';
+    const fresh = groups.filter(g => !g.stale).length;
+    $('update').textContent = `최근 확인 ${stamp} · 조문 갱신 ${fresh}/${names.length}개 · 회시 ${records.filter(r => r.tab === 'qa').length}건`;
   } catch {
     $('update').textContent = '자동 수집 자료를 읽지 못했습니다. 기본 자료만 표시합니다.';
   } finally {
     loading = false;
+    $('share').hidden = true;
     render();
   }
+}
+
+function showVisitBadge() {
+  if (location.hostname !== 'mudd95.github.io' ||
+      !/^\/safetylibrary(?:\/(?:index\.html)?)?$/.test(location.pathname)) return;
+  const box = $('visits');
+  const badge = new Image();
+  badge.alt = '사이트 조회 배지: 오늘 / 누적';
+  badge.referrerPolicy = 'no-referrer';
+  badge.addEventListener('error',() => {
+    box.textContent = '조회 수를 불러올 수 없습니다.';
+  },{once:true});
+  const params = new URLSearchParams({
+    view:'today-total',label:'조회: 오늘 / 누적',color:'0d6250',labelColor:'153d48'
+  });
+  box.append(badge);
+  box.hidden = false;
+  badge.src = 'https://hits.sh/mudd95.github.io/safetylibrary.svg?' + params.toString();
 }
 
 render();
