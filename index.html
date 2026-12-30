@@ -2,148 +2,109 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f5f0">
-<title>안전도구모음 | 산업안전보건 자료실</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>안전도구모음 | 산업안전보건 실무 자료실</title>
 <style>
-:root {
-  color-scheme:light;
-  --page:#f6f5f1; --paper:#fffefa; --ink:#232321; --muted:#645e55;
-  --line:#e4ded4; --accent:#674c30; --sand:#eee2d0; --soft:#f8f3eb;
-  --shadow:0 6px 22px #33271309;
-  font:16px/1.65 system-ui,-apple-system,"Malgun Gothic",sans-serif;
+:root{color-scheme:light;--bg:#f5f4f0;--paper:#fffefa;--ink:#252522;--muted:#655f55;--line:#e3ddd2;--accent:#694b2d;--sand:#eee3d2;--soft:#f8f4ec;--shadow:0 5px 22px #3327130a;font:16px/1.65 system-ui,-apple-system,"Malgun Gothic",sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.56}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:3px solid #987448;outline-offset:3px}
+.wrap{width:min(1420px,calc(100% - 72px));margin-inline:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.top,.brand{display:flex;align-items:center;gap:10px}
+.top{justify-content:space-between;flex-wrap:wrap;min-height:64px;padding-block:8px}
+.brand{font-size:1.06rem;font-weight:850;letter-spacing:-.03em}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--ink);color:#fbefdf}
+.mark svg,.search svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.top small{color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,380px);align-items:start;gap:24px;padding-top:26px}
+.workspace,.rail{min-width:0}.rail{display:grid;gap:16px}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(22px,3.4vw,44px);border:1px solid var(--line);border-radius:20px;background:linear-gradient(105deg,#fffefa 24%,#eee4d5)}
+.art{position:absolute;z-index:-1;right:0;bottom:0;width:60%;height:100%;pointer-events:none}
+.kicker{margin:0 0 7px;color:var(--accent);font-size:.8rem;letter-spacing:.055em;font-weight:800}
+h1{margin:0;font-size:clamp(2.15rem,4.7vw,4.1rem);line-height:1.1;letter-spacing:-.075em}
+.lead{margin:10px 0 16px;color:#544e45}
+.search{display:flex;align-items:center;gap:10px;width:min(100%,680px);padding:0 13px;border:1px solid #d6cbbd;border-radius:11px;background:white;color:var(--accent)}
+.search:focus-within{outline:3px solid #987448;outline-offset:3px}
+.search input{width:100%;min-width:0;min-height:50px;border:0;outline:0;background:transparent;color:var(--ink);font-size:16px}
+.search input::placeholder{color:var(--muted)}
+.status{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:10px}
+.status p{margin:0}#visits img{display:block;height:20px;max-width:100%}
+.tabs{display:grid;grid-template-columns:minmax(0,1.35fr) repeat(2,minmax(0,1fr));gap:5px;margin:13px 0;padding:5px;border:1px solid var(--line);border-radius:13px;background:#efede7}
+button,select{min-height:44px;padding:6px 11px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink)}
+button{font-size:.86rem;font-weight:720}
+.tabs button{min-width:0;border-color:transparent;background:transparent}
+.tabs button[aria-pressed="true"]{background:var(--sand);border-color:#d7c2a6;color:#48321f}
+.panel,.side{min-width:0;border:1px solid var(--line);border-radius:16px;background:var(--paper);box-shadow:var(--shadow)}
+.panel{padding:clamp(14px,2vw,23px)}
+.panel-head,.side-head,.filters,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:7px 10px}
+.panel-head,.side-head{justify-content:space-between}
+h2{margin:0;font-size:1.18rem;letter-spacing:-.04em}
+.filters{margin-top:12px}.filters select{max-width:100%;font-size:16px}
+#copy{background:var(--ink);color:white;border-color:var(--ink)}
+.muted,.meta,.status{color:var(--muted);font-size:.85rem}
+#notice,#count{margin:9px 0}#notice:empty{display:none}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px}
+.card,.empty,.book-tools,.share{min-width:0;padding:15px;border:1px solid var(--line);border-radius:12px;background:white}
+.empty,.wide{grid-column:1/-1}
+.card h3{margin:6px 0;font-size:1.07rem;line-height:1.43}.card p{margin:5px 0}
+.tag{display:inline-block;padding:2px 7px;border-radius:6px;background:#efede8;color:#514b43;font-size:.74rem;font-weight:750}
+.tag.auto{background:#f2e8d8;color:#5a4129}
+.text{white-space:pre-wrap}
+details{margin-top:10px;padding:0 11px;border:1px solid var(--line);border-radius:9px;background:var(--soft)}
+details[open]{padding-bottom:11px}
+summary{min-height:44px;padding:9px 0;color:var(--accent);font-weight:750;cursor:pointer}
+.block{margin-top:9px;padding-top:8px;border-top:1px solid var(--line)}
+.block h4{margin:0 0 4px;font-size:.98rem}
+.links{display:flex;flex-wrap:wrap;gap:0 13px;font-size:.86rem}
+.links a,.side-head a{display:inline-flex;align-items:center;min-height:44px}
+#more{display:block;margin:12px auto 0}
+.book-tools,.share{margin:11px 0;background:var(--soft)}
+.book-tools p,.share p{margin:5px 0}
+.book-tools input{max-width:100%;font-size:15px}
+textarea{display:block;width:100%;min-height:120px;margin-top:5px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:white;resize:vertical}
+.side-head{padding:11px 16px;border-bottom:1px solid var(--line)}
+.side-body{padding:9px 16px 15px}
+.side-body p{margin:5px 0}
+.side-list{margin:0;padding:0;list-style:none}
+.side-list li+li{border-top:1px solid var(--line)}
+.side-list button,.side-list a{display:block;width:100%;min-height:44px;padding:9px 0;border:0;background:transparent;text-align:left}
+.side-list a{color:var(--ink);font-size:.9rem;font-weight:700;text-decoration:none}
+.side-list a:hover,.side-list a:focus-visible{text-decoration:underline}
+.side-list .meta{display:block;font-weight:400}
+.news-group h3{margin:12px 0 2px;padding:6px 8px;background:var(--soft);border-radius:7px;font-size:.87rem}
+.mobile-link{display:none}footer{padding:18px 0 calc(18px + env(safe-area-inset-bottom))}
+@media(max-width:1050px){
+  .wrap{width:calc(100% - 42px)}.layout{grid-template-columns:minmax(0,1fr)}
+  .rail>.amendments{display:none}.mobile-link{display:inline-flex}
 }
-* {box-sizing:border-box}
-[hidden] {display:none!important}
-body {margin:0;background:var(--page);color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
-button,input,select,textarea {font:inherit}
-button {cursor:pointer}
-button:disabled {opacity:.55;cursor:default}
-a {color:var(--accent);text-underline-offset:3px}
-:focus-visible {outline:3px solid #8d693f;outline-offset:3px}
-.wrap {width:min(1420px,calc(100% - 80px));margin-inline:auto}
-.site-head {background:var(--paper);border-bottom:1px solid var(--line)}
-.top {display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;min-height:66px;padding-block:8px}
-.brand {display:flex;align-items:center;gap:10px;font-size:1.06rem;font-weight:850;letter-spacing:-.035em}
-.mark {display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--ink);color:#f6e8d4}
-.mark svg,.search svg {width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.top small {color:var(--muted);font-size:.82rem}
-.layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,.39fr);align-items:start;gap:26px;padding-top:30px}
-.workspace {min-width:0}
-.hero {position:relative;isolation:isolate;overflow:hidden;padding:clamp(22px,3.5vw,46px);border:1px solid var(--line);border-radius:20px;background:linear-gradient(110deg,#fffefa 18%,#f4ecdf 100%)}
-.hero-art {position:absolute;z-index:-1;right:0;bottom:0;width:53%;height:100%;pointer-events:none}
-.kicker {margin:0 0 7px;color:var(--accent);font-size:.8rem;font-weight:800;letter-spacing:.055em}
-h1 {margin:0;font-size:clamp(2.15rem,4.7vw,4.1rem);line-height:1.08;letter-spacing:-.075em}
-.lead {max-width:35em;margin:11px 0 17px;color:#544e45}
-.search {display:flex;align-items:center;gap:11px;width:min(100%,660px);padding:0 14px;border:1px solid #d6cbbd;border-radius:11px;background:#fff;color:var(--accent)}
-.search:focus-within {outline:3px solid #8d693f;outline-offset:3px}
-.search input {width:100%;min-width:0;min-height:52px;padding:8px 0;border:0;outline:none;background:transparent;color:var(--ink);font-size:16px}
-.search input::placeholder {color:var(--muted)}
-.status {display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;min-height:20px;margin-top:12px;color:var(--muted);font-size:.78rem}
-#update {margin:0}
-#visits img {display:block;height:20px;max-width:100%}
-.tabs {display:grid;grid-template-columns:minmax(0,1.35fr) repeat(2,minmax(0,1fr));gap:5px;margin:13px 0;padding:5px;border:1px solid var(--line);border-radius:13px;background:#efede7}
-button {min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font-size:.875rem;font-weight:720}
-.tabs button {min-width:0;border-color:transparent;background:transparent}
-.tabs button[aria-pressed="true"] {background:var(--sand);border-color:#d7c2a6;color:#48321f}
-.panel,.side {min-width:0;border:1px solid var(--line);border-radius:16px;background:var(--paper);box-shadow:var(--shadow)}
-.panel {padding:clamp(14px,2vw,23px)}
-.panel-head,.side-head {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px}
-h2 {margin:0;font-size:1.22rem;letter-spacing:-.04em}
-.tools {display:flex;flex-wrap:wrap;gap:6px}
-#copy {background:var(--ink);border-color:var(--ink);color:#fff}
-#law-tools {display:flex;align-items:center;flex-wrap:wrap;gap:7px 10px;margin-top:13px}
-#law-tools label {font-size:.88rem;font-weight:700}
-select,textarea {max-width:100%;min-height:44px;padding:7px 10px;border:1px solid #d6cbbd;border-radius:9px;background:#fff;color:var(--ink)}
-#notice,#count,.meta,.side-note {color:var(--muted);font-size:.85rem}
-#notice {margin:10px 0 4px}
-#notice:empty {display:none}
-#count {margin:9px 0;font-weight:700}
-.cards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px}
-.card,.empty {min-width:0;padding:17px;border:1px solid var(--line);border-radius:13px;background:#fff;box-shadow:0 2px 6px #33271306}
-.empty,.card.expanded {grid-column:1/-1}
-.card-head {display:flex;align-items:flex-start;gap:10px}
-.card-head > div {min-width:0}
-.card-icon {display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:9px;background:var(--soft);color:var(--accent)}
-.card-icon svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
-.tag {display:inline-block;padding:2px 7px;border-radius:6px;background:#efede8;color:#514b43;font-size:.74rem;font-weight:750}
-.tag.auto {background:#f2e8d8;color:#5a4129}
-h3 {margin:5px 0 6px;font-size:1.08rem;line-height:1.43;letter-spacing:-.03em}
-.card p {margin:5px 0}
-.text {white-space:pre-wrap}
-details {margin-top:10px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--soft)}
-details[open] {padding-bottom:11px}
-summary {min-height:44px;padding:9px 0;color:var(--accent);font-weight:750;cursor:pointer}
-.block {margin-top:9px;padding-top:8px;border-top:1px solid var(--line)}
-.block h4 {margin:0 0 4px;font-size:.98rem}
-.links {display:flex;flex-wrap:wrap;gap:0 14px;font-size:.88rem}
-.links a {display:inline-flex;align-items:center;min-height:44px}
-#more {display:block;margin:12px auto 0}
-#share {margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
-#copy-status {margin:0 0 6px}
-textarea {display:block;width:100%;min-height:130px;margin-top:5px;resize:vertical}
-.side-head {padding:14px 17px;border-bottom:1px solid var(--line)}
-.side-head button {color:var(--accent)}
-.side-note {margin:12px 17px 4px}
-.side-list {margin:0;padding:0 17px 9px;list-style:none}
-.side-list li + li {border-top:1px solid var(--line)}
-.side-list button {display:block;width:100%;padding:11px 0;border:0;background:transparent;text-align:left}
-.side-list .meta {display:block;margin-top:3px;font-weight:400}
-footer {padding:17px 0 calc(18px + env(safe-area-inset-bottom));color:var(--muted);font-size:.85rem}
-@media(hover:hover) {
-  .card:hover {border-color:#c9b69d}
-  button:not(:disabled):hover {border-color:#c4ae93}
-  .side-list button:hover {color:var(--accent);text-decoration:underline}
-}
-@media(max-width:1050px) {
-  .wrap {width:calc(100% - 48px)}
-  .layout {grid-template-columns:minmax(0,1fr)}
-  .side {display:none}
-}
-@media(max-width:650px) {
-  .wrap {width:calc(100% - 26px)}
-  .top {min-height:54px}
-  .top small {font-size:.72rem}
-  .layout {padding-top:13px}
-  .hero {padding:20px 16px;border-radius:15px}
-  .hero-art {width:60%;opacity:.38}
-  .lead {margin:8px 0 12px;font-size:.91rem}
-  .tabs button {padding-inline:3px;font-size:.8rem}
-  .cards {grid-template-columns:minmax(0,1fr)}
-  .card {padding:14px}
+@media(max-width:650px){
+  .wrap{width:calc(100% - 26px)}.top{min-height:52px}.top small{font-size:.72rem}
+  .layout{padding-top:13px;gap:14px}.hero{padding:20px 15px;border-radius:15px}
+  .art{width:65%;opacity:.38}.lead{margin:8px 0 12px;font-size:.92rem}
+  .tabs button{padding-inline:3px;font-size:.8rem}.list{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 </head>
 <body>
-<header class="site-head">
-  <div class="wrap top">
-    <div class="brand">
-      <span class="mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M12 2.5 20 6v5.5c0 4-3 7.3-8 10-5-2.7-8-6-8-10V6zM8.4 12l2.3 2.3 4.8-5"/></svg>
-      </span>
-      안전도구모음
-    </div>
-    <small>산업안전보건 실무 자료실</small>
-  </div>
-</header>
-
+<header><div class="wrap top">
+  <div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 20 6v5.5c0 4-3 7.3-8 10-5-2.7-8-6-8-10V6zM8.4 12l2.3 2.3 4.8-5"/></svg></span>안전도구모음</div>
+  <small>산업안전보건 실무 자료실</small>
+</div></header>
 <main class="wrap">
   <div class="layout">
     <div class="workspace">
       <section class="hero" aria-labelledby="hero-title">
-        <svg class="hero-art" viewBox="0 0 560 330" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="sky"><stop stop-color="#f7f0e5" stop-opacity="0"/><stop offset="1" stop-color="#e7dac7"/></linearGradient>
-            <linearGradient id="shell" x1="0%" y1="0%" x2="85%" y2="100%"><stop stop-color="#fffefa"/><stop offset=".65" stop-color="#ece4d7"/><stop offset="1" stop-color="#b9aa96"/></linearGradient>
-          </defs>
-          <path d="M0 0h560v330H0z" fill="url(#sky)"/>
-          <g fill="none" stroke="#b8a790" stroke-width="1.4" opacity=".34">
-            <path d="M170 248v-91h41v91m8 0V107h49v141m12 0v-63h38v63m12 0V125h57v123m12 0V89h31v159m13 0V151h78v97M302 154V55h206m-206 0 74-31m-74 31 53 24m135-24v46"/>
-            <path d="M120 248h440M112 258h448"/>
+        <svg class="art" viewBox="0 0 560 330" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+          <defs><linearGradient id="shell" x2=".8" y2="1"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#c3b49e"/></linearGradient></defs>
+          <g fill="none" stroke="#ae9e87" stroke-width="1.5" opacity=".38">
+            <path d="M170 247v-90h41v90m8 0V108h49v139m12 0v-63h38v63m12 0V125h57v122m12 0V89h31v158m13 0v-96h78v96M302 154V55h206m-206 0 74-31m-74 31 53 24m135-24v46M120 248h440"/>
           </g>
-          <ellipse cx="399" cy="280" rx="143" ry="15" fill="#b3a28c" opacity=".24"/>
+          <ellipse cx="400" cy="280" rx="143" ry="15" fill="#b3a28c" opacity=".25"/>
           <path d="M289 244c0-61 38-107 103-107 60 0 95 39 101 94l32 18c11 7 5 17-8 20-59 13-156 13-220 3-24-4-28-21-8-28z" fill="url(#shell)" stroke="#aa9b86" stroke-width="2"/>
-          <path d="M389 141c-17 13-23 49-23 94m40-93c17 19 23 51 23 92M302 246c53 8 116 5 180-12" fill="none" stroke="#9d8d78" stroke-width="2" opacity=".6"/>
+          <path d="M389 141c-17 13-23 49-23 94m40-93c17 19 23 51 23 92M302 246c53 8 116 5 180-12" fill="none" stroke="#9d8d78" stroke-width="2"/>
         </svg>
         <p class="kicker">산업안전보건 실무 자료실</p>
         <h1 id="hero-title">안전도구모음</h1>
@@ -155,51 +116,76 @@ footer {padding:17px 0 calc(18px + env(safe-area-inset-bottom));color:var(--mute
         <div class="status">
           <p id="update" role="status">자동 갱신 자료를 확인하는 중입니다.</p>
           <div id="visits" hidden></div>
+          <a class="mobile-link" href="#daily-briefing">일일 뉴스 브리핑 ↓</a>
         </div>
       </section>
-
       <nav class="tabs" aria-label="자료 메뉴">
         <button type="button" data-tab="news" aria-pressed="true">관계법령 개정소식</button>
         <button type="button" data-tab="qa" aria-pressed="false">회시 찾기</button>
         <button type="button" data-tab="articles" aria-pressed="false">조문검색</button>
       </nav>
-
       <section class="panel" aria-labelledby="heading">
         <div class="panel-head">
-          <h2 id="heading">관계법령 개정소식</h2>
-          <div class="tools">
-            <button id="reset" type="button">초기화</button>
-            <button id="copy" type="button" disabled>양식 그대로 복사</button>
-          </div>
+          <h2 id="heading" tabindex="-1">관계법령 개정소식</h2>
+          <div class="tools"><button type="button" id="reset">초기화</button><button type="button" id="copy" disabled>양식 그대로 복사</button></div>
         </div>
-        <div id="law-tools" hidden>
+        <div class="filters" id="law-tools" hidden>
           <label for="law-filter">검색할 법령</label>
           <select id="law-filter"><option value="">전체 6개 법령</option></select>
         </div>
-        <p id="notice"></p>
-        <p id="count" role="status"></p>
-        <div id="share" hidden>
+        <div class="filters" id="qa-tools" hidden>
+          <label for="qa-filter">회시 출처</label>
+          <select id="qa-filter">
+            <option value="">전체 자료</option>
+            <option value="api">법제처 제공 회시</option>
+            <option value="book">고용노동부 질의회시집</option>
+          </select>
+        </div>
+        <div class="book-tools" id="book-tools" hidden>
+          <strong>고용노동부 산업안전보건법 질의회시집</strong>
+          <p class="muted">2022년 5월 발간 · 2013~2021년 회신. 과거 회시는 당시 사실관계와 법령을 기준으로 읽어 주세요.</p>
+          <div class="tools">
+            <button type="button" id="book-load">회시집 검색 켜기</button>
+            <a id="book-source" target="_blank" rel="noopener noreferrer">고용노동부 공식 자료 ↗</a>
+          </div>
+          <div class="filters" id="book-local" hidden>
+            <label for="book-file">내려받은 PDF 선택</label>
+            <input id="book-file" type="file" accept=".pdf,application/pdf">
+          </div>
+          <p id="book-status" class="muted" role="status">켜기를 누르면 PDF의 검색 가능한 텍스트를 불러옵니다.</p>
+        </div>
+        <p id="notice" class="muted"></p>
+        <p id="count" class="muted" role="status"></p>
+        <div id="share" class="share" hidden>
           <p id="copy-status" role="status"></p>
           <label for="share-text">공유용 텍스트</label>
           <textarea id="share-text" readonly></textarea>
         </div>
-        <div id="cards" class="cards"></div>
+        <div id="cards" class="list"></div>
         <button id="more" type="button" hidden>결과 더 보기</button>
-        <noscript><p>자료를 검색하려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+        <noscript><p>자료를 검색하려면 JavaScript를 켜 주세요.</p></noscript>
       </section>
     </div>
 
-    <aside class="side" aria-labelledby="side-title">
-      <div class="side-head">
-        <h2 id="side-title">개정 소식 한눈에</h2>
-        <button id="all-news" type="button">전체 보기 ›</button>
-      </div>
-      <p id="side-note" class="side-note"></p>
-      <ul id="side-list" class="side-list"></ul>
-    </aside>
+    <div class="rail">
+      <aside class="side amendments" aria-labelledby="amend-title">
+        <div class="side-head"><h2 id="amend-title">개정 소식 한눈에</h2><button id="all-news" type="button">전체 보기 ›</button></div>
+        <div class="side-body"><p class="muted" id="side-note"></p><ul id="side-list" class="side-list"></ul></div>
+      </aside>
+      <aside class="side" id="daily-briefing" aria-labelledby="daily-title">
+        <div class="side-head"><h2 id="daily-title">일일 뉴스 브리핑</h2><a href="https://mudd95.github.io/daily-news/" target="_blank" rel="noopener noreferrer">전체 보기 ↗</a></div>
+        <div class="side-body">
+          <p id="daily-status" class="muted" role="status">뉴스 자료를 불러오는 중입니다.</p>
+          <button id="daily-copy" type="button" disabled>양식 그대로 복사</button>
+          <p id="daily-copy-status" class="muted" role="status"></p>
+          <textarea id="daily-share" aria-label="뉴스 공유용 텍스트" readonly hidden></textarea>
+          <section class="news-group"><h3>안전 관련 주요 뉴스 <span id="safety-count"></span></h3><ul id="safety-list" class="side-list"></ul></section>
+          <section class="news-group"><h3>경제·부동산·시사 주요 뉴스 <span id="econ-count"></span></h3><ul id="econ-list" class="side-list"></ul></section>
+        </div>
+      </aside>
+    </div>
   </div>
-
-  <footer>
+  <footer class="muted">
     회시와 개정 안내는 참고용입니다. 현장에 적용하기 전에는 공식 원문과 부칙을 확인하세요.
     <div class="links">
       <a href="https://www.law.go.kr/">국가법령정보센터</a>
@@ -211,421 +197,399 @@ footer {padding:17px 0 calc(18px + env(safe-area-inset-bottom));color:var(--mute
 
 <script>
 'use strict';
-
 const $ = id => document.getElementById(id);
 const labels = {news:'관계법령 개정소식',qa:'회시 찾기',articles:'조문검색'};
-const hints = {news:'예: 공시, 위험성평가, 제36조',qa:'예: 안전보건교육, 위험성평가',articles:'예: 로봇'};
+const hints = {news:'예: 공시, 위험성평가',qa:'예: 안전보건교육, 위험성평가',articles:'예: 로봇'};
 const laws = [
   '산업안전보건법','산업안전보건법 시행령','산업안전보건법 시행규칙',
-  '산업안전보건기준에 관한 규칙','중대재해 처벌 등에 관한 법률',
-  '중대재해 처벌 등에 관한 법률 시행령'
+  '산업안전보건기준에 관한 규칙','중대재해 처벌 등에 관한 법률','중대재해 처벌 등에 관한 법률 시행령'
 ];
-const home = 'https://www.law.go.kr/';
-const lawURL = name => home + '법령/' + encodeURIComponent(name.replace(/\s+/g,''));
-const amendment = home + 'LSW/lsRvsDocListP.do?chrClsCd=010202&lsId=001766&lsRvsGubun=all';
-const decree = home + 'LSW/lsInfoP.do?lsiSeq=288347&viewCls=lsRvsDocInfoR';
-const moel = 'https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19675';
-
-const archive = [
-  ['안전보건공시','안전보건 현황 공시제 도입','공시 대상, 공시 항목과 실제 제출 일정은 관련 법령과 공식 안내를 함께 확인하세요.','산업안전보건법 제10조의2',[[0,10,2]],[['고용노동부 안내',moel]]],
-  ['노동자 참여','명예산업안전감독관 위촉 및 감독 참여','근로자대표 추천, 위촉 및 사업장 감독 참여에 관한 규정과 예외를 확인하세요.','산업안전보건법 제23조',[[0,23,0]],[]],
-  ['위험성평가','위험성평가 절차와 근로자 알림 규정 개정','근로자대표 참여, 근로자 알림, 개선대책 수립·이행 및 적용 시점을 확인하세요.','산업안전보건법 제36조 · 부칙 제2조',[[0,36,0]],[]],
-  ['위험성평가','위험성평가 과태료, 2027년·2028년 단계 적용','사업장 규모와 건설업 공사금액 기준은 부칙과 별표 35를 확인하세요.','법률 제21374호 · 시행령 제36540호',[[0,175,0]],[['시행령 개정문·별표',decree]]],
-  ['재해조사','일부 산업재해 원인조사·개선계획 규정 적용','재해 발생일에 따른 적용례와 안전보건개선계획 대상 요건을 확인하세요.','산업안전보건법 제49조·제56조 · 부칙 제3조',[[0,49,0],[0,56,0]],[['고용노동부 안내',moel]]]
-].map(([category,title,summary,meta,refs,links]) => ({
-  tab:'news',category,title,summary,meta:'초판 안내 · ' + meta,refs,
-  links:[['법률 개정문·부칙',amendment],...links]
+const HOME = 'https://www.law.go.kr/';
+const BOOK = 'https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20220600122';
+const OFFICIAL_PDF = 'https://www.moel.go.kr/local/daejeon/common/downloadFile.do?file_seq=20240400337&bbs_seq=20240400219&bbs_id=LOCAL5';
+const REPO_PDF = 'https://raw.githubusercontent.com/mudd95/safetylibrary/main/qa-book.pdf';
+const DAILY = 'https://mudd95.github.io/daily-news/data.json';
+const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/';
+const CHANGE = HOME + 'LSW/lsRvsDocListP.do?chrClsCd=010202&lsId=001766&lsRvsGubun=all';
+const DECREE = HOME + 'LSW/lsInfoP.do?lsiSeq=288347&viewCls=lsRvsDocInfoR';
+const MOEL = 'https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19675';
+const numTitle = (n,b=0) => '제'+n+'조'+(b?'의'+b:'');
+const lawURL = name => HOME+'법령/'+encodeURIComponent(name.replace(/\s+/g,''));
+const basic = [
+  ['안전보건공시','안전보건 현황 공시제 도입','공시 대상, 공시 항목과 실제 제출 일정은 관련 법령과 공식 안내를 함께 확인하세요.','산업안전보건법 제10조의2',[[10,2]],[['고용노동부 안내',MOEL]]],
+  ['노동자 참여','명예산업안전감독관 위촉 및 감독 참여','근로자대표 추천, 위촉 및 사업장 감독 참여에 관한 규정과 예외를 확인하세요.','산업안전보건법 제23조',[[23,0]],[]],
+  ['위험성평가','위험성평가 절차와 근로자 알림 규정 개정','근로자대표 참여, 근로자 알림, 개선대책 수립·이행 및 적용 시점을 확인하세요.','산업안전보건법 제36조 · 부칙 제2조',[[36,0]],[]],
+  ['위험성평가','위험성평가 과태료, 2027년·2028년 단계 적용','사업장 규모와 건설업 공사금액 기준은 부칙과 별표 35를 확인하세요.','법률 제21374호 · 시행령 제36540호',[[175,0]],[['시행령 개정문·별표',DECREE]]],
+  ['재해조사','일부 산업재해 원인조사·개선계획 규정 적용','재해 발생일에 따른 적용례와 안전보건개선계획 대상 요건을 확인하세요.','산업안전보건법 제49조·제56조 · 부칙 제3조',[[49,0],[56,0]],[['고용노동부 안내',MOEL]]]
+].map(([category,title,summary,meta,refs,links])=>({
+  tab:'news',category,title,summary,meta:'초판 안내 · '+meta,refs,
+  links:[['법률 개정문·부칙',CHANGE],...links]
 }));
-archive.push({
-  tab:'qa',category:'회시집',title:'산업안전보건법 질의회시집 (2022년 5월 발간)',
-  summary:'2013~2021년 담당과 회신을 모은 자료집입니다. 첨부 PDF에서 검색할 수 있습니다.',
-  links:[['고용노동부 자료와 첨부 PDF','https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20220600122']]
-});
-
-const qaFields = [['question','질의요지'],['answer','회답'],['reason','이유']];
-const icons = {
-  news:'M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6',
-  qa:'M4 5h16v11h-9l-5 4v-4H4zM8 9h8m-8 3.5h6',
-  articles:'M12 6c-2-1.7-5-2-9-1v14c4-1 7-.7 9 1 2-1.7 5-2 9-1V5c-4-1-7-.7-9 1zm0 0v14'
+const bookGuide = {
+  tab:'qa',category:'고용노동부 발간 자료',title:'산업안전보건법 질의회시집 (2022년 5월)',
+  summary:'2013~2021년 회신을 수록한 자료집입니다. 위의 회시집 검색을 켜고 검색어를 입력하세요.',
+  links:[['고용노동부 공식 자료',BOOK]]
 };
-const tabs = [...document.querySelectorAll('[data-tab]')];
-const tabFromHash = () => ['qa','articles'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'news';
-const compact = text => String(text ?? '').normalize('NFKC').toLowerCase().replace(/\s+/g,'');
-const articleNo = (n,b) => `제${n}조${b ? `의${b}` : ''}`;
-const queries = {news:'',qa:'',articles:''};
-const batch = 20;
-let tab = tabFromHash(), limit = batch, matches = [], records = [], groups = [], feed = null, loading = true;
-let cardNodes = new Map();
-const opened = new WeakMap();
+const qaFields = [['question','질의요지'],['answer','회답'],['reason','이유']];
+const state = {news:'',qa:'',articles:''};
+const openRows = new WeakMap();
+const text = value => typeof value === 'string' ? value : '';
+const compact = value => text(value).normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+const terms = value => text(value).normalize('NFKC').toLowerCase().trim().split(/\s+/).filter(Boolean);
+const hashTab = () => ['qa','articles'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'news';
+let tab=hashTab(), limit=20, matches=[], records=[], groups=[], feed=null, loading=true, focusRow=null;
+let bookPages=[], bookURL='', bookBusy=false, ownedURL='', dailyCopy='';
 
-function el(tag,text,cls) {
-  const node = document.createElement(tag);
-  if (text !== undefined) node.textContent = text;
-  if (cls) node.className = cls;
+function el(tag,value,cls) {
+  const node=document.createElement(tag);
+  if(value!==undefined) node.textContent=value;
+  if(cls) node.className=cls;
   return node;
 }
-for (const name of laws) $('law-filter').add(new Option(name,name));
-
-function icon(type) {
-  const ns = 'http://www.w3.org/2000/svg';
-  const box = el('span',undefined,'card-icon');
-  box.setAttribute('aria-hidden','true');
-  const svg = document.createElementNS(ns,'svg');
-  svg.setAttribute('viewBox','0 0 24 24');
-  const path = document.createElementNS(ns,'path');
-  path.setAttribute('d',icons[type]);
-  svg.append(path);
-  box.append(svg);
-  return box;
+function urlOf(raw,official=false){
+  try{
+    const u=new URL(raw);
+    if(u.username||u.password||!['http:','https:'].includes(u.protocol)) return '';
+    if(official && (u.protocol!=='https:' ||
+       !/(^|\.)(law\.go\.kr|moel\.go\.kr|kosha\.or\.kr)$/i.test(u.hostname))) return '';
+    return u.href;
+  } catch {return '';}
 }
-
-function safeLinks(pairs) {
-  const links = [];
-  for (const pair of Array.isArray(pairs) ? pairs : []) {
-    if (!Array.isArray(pair) || typeof pair[0] !== 'string' || typeof pair[1] !== 'string') continue;
-    try {
-      const url = new URL(pair[1]);
-      if (url.protocol === 'https:' && !url.username && !url.password && !url.port &&
-          /^(?:[a-z0-9-]+\.)*(?:law\.go\.kr|moel\.go\.kr|kosha\.or\.kr)$/i.test(url.hostname)) {
-        links.push([pair[0],url.href]);
-      }
-    } catch {}
+function anchor(label,href){
+  const a=el('a',label);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;
+}
+function links(box,pairs){
+  const part=el('div',undefined,'links');
+  for(const pair of Array.isArray(pairs)?pairs:[]){
+    if(!Array.isArray(pair)) continue;
+    const href=urlOf(pair[1],true);
+    if(href && text(pair[0])) part.append(anchor(pair[0]+' ↗',href));
   }
-  return links;
+  if(part.childElementCount)box.append(part);
 }
-
-function addLinks(parent,pairs) {
-  const box = el('div',undefined,'links');
-  for (const [label,url] of safeLinks(pairs)) {
-    const a = el('a',label + ' ↗');
-    a.href = url;
-    box.append(a);
-  }
-  if (box.childElementCount) parent.append(box);
+function disclosure(label){
+  const d=el('details');d.append(el('summary',label));return d;
 }
-
-function disclosure(label) {
-  const box = el('details');
-  box.append(el('summary',label));
+function block(label,body,meta){
+  const box=el('div',undefined,'block');
+  box.append(el('h4',label));
+  if(meta)box.append(el('p',meta,'meta'));
+  if(body)box.append(el('p',body,'text'));
   return box;
 }
-
-function block(title,text,meta,links) {
-  const box = el('section',undefined,'block');
-  box.append(el('h4',title));
-  if (meta) box.append(el('p',meta,'meta'));
-  if (text) box.append(el('p',text,'text'));
-  addLinks(box,links);
-  return box;
+function qaParts(row){
+  return qaFields.flatMap(([key,label])=>text(row.qaBody?.[key]).trim()?[[label,row.qaBody[key]]]:[]);
 }
-
-function qaParts(row) {
-  return qaFields.flatMap(([key,label]) => {
-    const text = row.qaBody?.[key];
-    return typeof text === 'string' && text.trim() ? [[label,text]] : [];
-  });
+function displayDate(value){
+  const d=new Date(value);
+  return value&&Number.isFinite(d.getTime()) ?
+    new Intl.DateTimeFormat('ko-KR',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Seoul'}).format(d)+' (한국시간)' : '시각 미확인';
 }
-
-function refsFor(row) {
-  return Array.isArray(row.refs)
-    ? row.refs.filter(ref => Array.isArray(ref) && laws[ref[0]] &&
-        Number.isInteger(ref[1]) && Number.isInteger(ref[2]))
-    : [];
+function articleRows(){
+  return groups.flatMap(g=>g.rows);
 }
-
-function relatedArticles(refs) {
-  const box = disclosure('관련 조문 펼쳐 보기');
-  box.append(el('p','조문검색 수집본입니다. 개정 당시 조문과 적용 시점은 개정문·부칙에서 확인하세요.','meta'));
-  for (const [i,n,b] of refs) {
-    const name = laws[i];
-    const row = groups.find(g => g.name === name)?.rows.find(r => r.number === n && r.branch === b);
-    const fallback = loading ? '조문을 불러오는 중입니다.' : '수집본에 없는 조문입니다. 공식 원문에서 확인하세요.';
-    box.append(block(`${name} ${row?.title || articleNo(n,b)}`,row?.detail,
-      row ? row.meta : fallback,row?.links || [['국가법령정보센터 법령 원문',lawURL(name)]]));
-  }
-  return box;
-}
-
-function card(row) {
-  const node = el('article',undefined,'card');
-  const head = el('div',undefined,'card-head');
-  const title = el('div');
-  const badge = tab === 'articles' ? row.category : row.auto
-    ? (tab === 'news' ? '자동 수집 · 개정 내용' : '자동 수집 · 회시')
-    : '기본 자료 · ' + row.category;
-  title.append(el('span',badge,row.auto || tab === 'articles' ? 'tag auto' : 'tag'),el('h3',row.title));
-  head.append(icon(tab),title);
-  node.append(head);
-  if (row.summary && !(tab === 'news' && row.auto)) node.append(el('p',row.summary,'text'));
-  if (row.meta) node.append(el('p',row.meta,'meta'));
-
-  let details;
-  if (tab === 'qa') {
-    const parts = qaParts(row);
-    if (parts.length) {
-      details = disclosure('회시 내용 보기');
-      for (const [label,text] of parts) details.append(block(label,text));
-    } else if (row.auto) {
+function card(row){
+  const node=el('article',undefined,'card');
+  node.tabIndex=-1;
+  const badge=row.book?'고용노동부 회시집 · PDF':
+    tab==='articles'?row.category:
+    row.auto?(tab==='qa'?'법제처 제공 · 회시':'자동 수집 · 개정 내용'):
+    '기본 자료 · '+row.category;
+  node.append(el('span',badge,'tag'+(row.auto||row.book||tab==='articles'?' auto':'')),el('h3',row.title));
+  if(row.summary && !(tab==='news'&&row.auto))node.append(el('p',row.summary,'text'));
+  if(row.meta)node.append(el('p',row.meta,'meta'));
+  let d;
+  if(row.book){
+    d=disclosure('회시집 내용 보기');
+    d.append(el('p','PDF 페이지에서 추출한 텍스트입니다. 한 페이지에 여러 회시가 있거나 한 회시가 다음 페이지까지 이어질 수 있습니다.','meta'),
+      el('p',row.detail,'text'));
+    if(bookURL)d.append(anchor('PDF '+row.page+'쪽 열기 ↗',bookURL+'#page='+row.page));
+  } else if(tab==='qa'){
+    const parts=qaParts(row);
+    if(parts.length){
+      d=disclosure('회시 내용 보기');
+      for(const [label,body] of parts)d.append(block(label,body));
+    }else if(row.auto){
       node.append(el('p','아직 게시된 회시 본문이 없습니다. 아래 공식 확인 경로를 이용하세요.','meta'));
     }
-  } else if (tab === 'news' && refsFor(row).length) {
-    details = relatedArticles(refsFor(row));
-  } else {
-    const text = tab === 'news' ? row.detail || row.summary : row.detail;
-    if (typeof text === 'string' && text.trim()) {
-      details = disclosure(tab === 'news' ? '공식 개정 내용 펼쳐 보기' : '조문 펼쳐 보기');
-      details.append(el('p',text,'text'));
+  }else if(tab==='news' && row.refs){
+    d=disclosure('관련 조문 펼쳐 보기');
+    d.append(el('p','조문검색 수집본입니다. 개정 당시 조문과 적용 시점은 개정문·부칙을 확인하세요.','meta'));
+    for(const [n,b] of row.refs){
+      const found=groups.find(g=>g.name===laws[0])?.rows.find(x=>x.number===n&&x.branch===b);
+      d.append(block(laws[0]+' '+(found?.title||numTitle(n,b)),
+        found?.detail||(loading?'조문을 불러오는 중입니다.':'수집본에 없는 조문입니다. 공식 원문을 확인하세요.'),found?.meta));
+      links(d,[['국가법령정보센터 법령 원문',lawURL(laws[0])]]);
     }
+  }else if(text(row.detail||row.summary)){
+    d=disclosure(tab==='articles'?'조문 펼쳐 보기':'공식 개정 내용 펼쳐 보기');
+    d.append(el('p',row.detail||row.summary,'text'));
   }
-
-  if (details) {
-    details.open = opened.get(row) === true;
-    node.classList.toggle('expanded',details.open);
-    details.addEventListener('toggle',() => {
-      opened.set(row,details.open);
-      node.classList.toggle('expanded',details.open);
+  if(d){
+    d.open=openRows.get(row)===true;
+    node.classList.toggle('wide',d.open);
+    d.addEventListener('toggle',()=>{
+      openRows.set(row,d.open);
+      node.classList.toggle('wide',d.open);
     });
-    node.append(details);
+    node.append(d);
   }
-  addLinks(node,row.links);
-  cardNodes.set(row,node);
+  links(node,row.links);
+  if(row===focusRow)node.dataset.focus='yes';
   return node;
 }
-
-function render() {
-  const isArticle = tab === 'articles';
-  const chosen = $('law-filter').value;
-  const selected = chosen ? [chosen] : laws;
-  const selectedGroups = groups.filter(g => selected.includes(g.name));
-
-  $('heading').textContent = labels[tab];
-  $('search').placeholder = hints[tab];
-  $('law-tools').hidden = !isArticle;
-  tabs.forEach(b => b.setAttribute('aria-pressed',String(b.dataset.tab === tab)));
-
-  const notes = [];
-  if (isArticle) {
-    notes.push('본문 조문만 검색합니다. 부칙·별표·서식은 공식 원문에서 확인하세요.');
-    if (loading) notes.push('조문을 불러오는 중입니다.');
-    else {
-      const missing = selected.filter(name => !selectedGroups.some(g => g.name === name));
-      const stale = selectedGroups.filter(g => g.stale).map(g => g.name);
-      if (missing.length) notes.push('수집본 없음: ' + missing.join(', ') + '.');
-      if (stale.length) notes.push('이전 수집본: ' + stale.join(', ') + '.');
-    }
-  } else if (tab === 'news') {
-    notes.push('기본 자료는 관련 조문을, 자동 수집 카드는 공식 개정 내용 발췌를 펼쳐 볼 수 있습니다.');
-    if (feed?.newsIssue) notes.push('일부 개정 조회에 실패했습니다.');
-    if (feed?.skipped) notes.push('변경 내용을 특정하지 못한 항목은 제외했습니다.');
-  } else {
-    notes.push('본문이 수집된 회시는 카드에서 바로 읽을 수 있습니다.');
-    if (feed?.qaIssue) notes.push('회시 목록 갱신에 실패해 이전 자료를 표시합니다.');
-    if (feed?.qaBodyIssue) notes.push('일부 회시 본문을 받지 못했습니다.');
+function render(){
+  const articleTab=tab==='articles', qaTab=tab==='qa';
+  const source=$('qa-filter').value, chosenLaw=$('law-filter').value;
+  $('heading').textContent=labels[tab];
+  $('search').placeholder=hints[tab];
+  $('law-tools').hidden=!articleTab;
+  $('qa-tools').hidden=!qaTab;
+  $('book-tools').hidden=!qaTab||source==='api';
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
+  const query=$('search').value;
+  const tokens=terms(query);
+  const exact=articleTab?compact(query).match(/^(?:제)?(\d{1,4})(?:조)?(?:의(\d{1,3}))?$/):null;
+  const currentNews=records.filter(r=>r.tab==='news');
+  const apiQa=records.filter(r=>r.tab==='qa');
+  let rows;
+  if(articleTab){
+    rows=articleRows().filter(r=>!chosenLaw||r.category===chosenLaw);
+    $('notice').textContent='본문 조문을 검색합니다. 부칙·별표·서식은 공식 원문을 확인하세요.'+
+      (groups.some(g=>g.stale)?' 일부 법령은 이전 수집본입니다.':'');
+  }else if(qaTab){
+    const bookRows=bookPages.length&&tokens.length?bookPages:[bookGuide];
+    rows=source==='api'?apiQa:source==='book'?bookRows:[...(bookPages.length&&tokens.length?bookRows:[]),...apiQa,...(tokens.length?[]:[bookGuide])];
+    $('notice').textContent='자료 출처를 선택할 수 있습니다. 회시집 결과의 쪽수는 PDF 뷰어 기준입니다.'+
+      (feed?.qaIssue?' 회시 목록은 이전 수집본을 표시할 수 있습니다.':'')+
+      (feed?.qaBodyIssue?' 일부 회시 본문을 불러오지 못했습니다.':'');
+  }else{
+    rows=[...currentNews,...basic];
+    $('notice').textContent='기본 자료는 관련 조문을, 자동 수집 카드는 공식 개정 내용 발췌를 펼쳐 볼 수 있습니다.'+
+      (feed?.newsIssue?' 일부 개정을 확인하지 못해 이전 수집본을 함께 표시합니다.':'');
   }
-  $('notice').textContent = notes.join(' ');
-
-  const query = $('search').value.normalize('NFKC').trim();
-  const terms = query.split(/\s+/).filter(Boolean).map(compact);
-  const exact = isArticle && compact(query).match(/^(?:제)?(\d{1,4})(?:조)?(?:의(\d{1,2}))?$/);
-  const rows = isArticle ? selectedGroups.flatMap(g => g.rows)
-    : [...records,...archive].filter(row => row.tab === tab);
-
-  matches = rows.filter(row => {
-    if (exact) return row.number === Number(exact[1]) && row.branch === Number(exact[2] || 0);
-    const refs = refsFor(row).map(([i,n,b]) => `${laws[i]} ${articleNo(n,b)}`).join(' ');
-    const text = compact([row.title,row.category,row.alias,row.meta,row.summary,row.detail,
-      refs,...qaParts(row).map(([,value]) => value)].join(' '));
-    return terms.every(term => text.includes(term));
+  matches=rows.filter(r=>{
+    if(exact)return r.number===Number(exact[1])&&r.branch===Number(exact[2]||0);
+    const body=r.book?r.searchText:compact([r.title,r.category,r.meta,r.summary,r.detail,r.alias,
+      ...qaParts(r).map(part=>part[1]),...(r.refs||[]).map(([n,b])=>numTitle(n,b))].filter(Boolean).join(' '));
+    return tokens.every(token=>body.includes(compact(token)));
   });
-
-  $('count').textContent = `검색 결과 ${matches.length}건${matches.length > limit ? ` · ${limit}건 표시` : ''}`;
-  $('copy').disabled = !matches.length;
-  $('more').hidden = matches.length <= limit;
-  cardNodes = new Map();
-
-  if (matches.length) {
-    $('cards').replaceChildren(...matches.slice(0,limit).map(card));
-    return;
+  $('count').textContent='검색 결과 '+matches.length+'건'+(matches.length>limit?' · '+limit+'건 표시':'');
+  $('copy').disabled=!matches.length;
+  $('more').hidden=matches.length<=limit;
+  $('cards').replaceChildren(...(matches.length?matches.slice(0,limit).map(card):
+    [el('p',qaTab&&source==='book'&&!bookPages.length?
+      '회시집 검색을 먼저 켜 주세요.':articleTab&&!groups.length?
+      '아직 연결된 조문 수집본이 없습니다. 아래 공식 원문 링크를 이용할 수 있습니다.':
+      '검색 결과가 없습니다. 검색어 또는 출처를 바꿔 보세요.','empty')]));
+  if(articleTab&&!groups.length){
+    const official=el('div',undefined,'empty');
+    links(official,laws.map(name=>[name,lawURL(name)]));
+    $('cards').append(official);
   }
-  const empty = el('div',undefined,'empty');
-  empty.append(el('p',isArticle && !rows.length
-    ? (loading ? '조문 자료를 불러오는 중입니다.' : '선택한 법령의 조문 수집본을 사용할 수 없습니다.')
-    : '검색 결과가 없습니다. 검색어를 줄이거나 법령 선택을 바꿔 보세요.'));
-  if (isArticle && !rows.length && !loading) {
-    addLinks(empty,selected.map(name => [name + ' 원문',lawURL(name)]));
+}
+function changeTab(next,updateHash=true){
+  if(next!==tab){
+    state[tab]=$('search').value;
+    tab=next;$('search').value=state[tab];
   }
-  $('cards').replaceChildren(empty);
+  limit=20;$('share').hidden=true;render();
+  if(updateHash&&location.hash!=='#'+next) history.replaceState(null,'','#'+next);
 }
-
-function refresh() {
-  limit = batch;
-  $('share').hidden = true;
-  render();
+function resetResults(){
+  limit=20;$('share').hidden=true;render();
 }
-
-function selectTab(next,clearSearch = false) {
-  if (clearSearch) queries[next] = '';
-  tab = next;
-  $('search').value = queries[tab];
-  if (tabFromHash() !== next) history.pushState(null,'','#' + next);
-  refresh();
+function goNews(row){
+  $('search').value='';state.news='';focusRow=row||null;
+  if(row)openRows.set(row,true);
+  changeTab('news');
+  $('search').value='';render();
+  const target=$('cards').querySelector('[data-focus]')||$('heading');
+  target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'});
+  focusRow=null;
 }
-
-function focusAt(node) {
-  node.tabIndex = -1;
-  node.focus({preventScroll:true});
-  node.scrollIntoView({block:'nearest'});
-}
-
-function openNews(row) {
-  if (row) opened.set(row,true);
-  selectTab('news',true);
-  const cardNode = row ? cardNodes.get(row) : null;
-  focusAt(cardNode || $('heading'));
-}
-
-function renderSide() {
-  const incoming = records.filter(row => row.tab === 'news');
-  const items = (incoming.length ? incoming : archive.filter(row => row.tab === 'news')).slice(0,4);
-  $('side-note').textContent = incoming.length ? '자동 수집한 개정 내용' : '기본 주제별 안내';
-  $('side-list').replaceChildren(...items.map(row => {
-    const li = el('li');
-    const button = el('button',row.title);
-    button.type = 'button';
-    if (row.meta) button.append(el('span',row.meta,'meta'));
-    button.onclick = () => openNews(row);
-    li.append(button);
-    return li;
+function renderSide(){
+  const incoming=records.filter(r=>r.tab==='news');
+  $('side-note').textContent=incoming.length?'자동 수집한 개정 내용':'기본 주제별 안내';
+  $('side-list').replaceChildren(...(incoming.length?incoming:basic).slice(0,4).map(row=>{
+    const li=el('li'),b=el('button',row.title);b.type='button';
+    if(row.meta)b.append(el('span',row.meta,'meta'));
+    b.addEventListener('click',()=>goNews(row));li.append(b);return li;
   }));
 }
-
-tabs.forEach(b => {
-  b.onclick = () => { if (b.dataset.tab !== tab) selectTab(b.dataset.tab); };
-});
-function syncLocation() {
-  const next = tabFromHash();
-  if (next === tab) return;
-  tab = next;
-  $('search').value = queries[tab];
-  refresh();
-}
-addEventListener('hashchange',syncLocation);
-addEventListener('popstate',syncLocation);
-$('all-news').onclick = () => openNews();
-$('search').oninput = () => { queries[tab] = $('search').value; refresh(); };
-$('law-filter').onchange = refresh;
-$('reset').onclick = () => {
-  queries[tab] = $('search').value = '';
-  if (tab === 'articles') $('law-filter').value = '';
-  refresh();
-  $('search').focus();
-};
-$('more').onclick = () => {
-  const firstNew = limit;
-  limit += batch;
-  $('share').hidden = true;
-  render();
-  const next = $('cards').children[firstNew];
-  if (next) focusAt(next);
-};
-
-$('copy').onclick = async () => {
-  const shown = matches.slice(0,limit);
-  const text = [`[안전도구모음] ${labels[tab]} · 표시된 ${shown.length}건`,
-    ...shown.map((row,i) => [
-      `${i+1}. ${row.category} | ${row.title}`,row.meta,row.detail || row.summary,
-      ...qaParts(row).map(([label,value]) => `${label}\n${value}`),
-      ...safeLinks(row.links).map(([label,url]) => `${label}: ${url}`)
-    ].filter(Boolean).join('\n'))
-  ].join('\n\n');
-  $('share-text').value = text;
-  $('share').hidden = false;
-  $('copy-status').textContent = '';
-  try {
-    await navigator.clipboard.writeText(text);
-    $('copy-status').textContent = '화면에 표시된 결과를 복사했습니다.';
-  } catch {
-    $('copy-status').textContent = '아래 글을 선택해 복사하세요.';
-    $('share-text').focus();
-    $('share-text').select();
+async function copyTo(value,status,field){
+  field.value=value;field.hidden=false;
+  try{
+    if(!navigator.clipboard)throw new Error();
+    await navigator.clipboard.writeText(value);status.textContent='복사했습니다.';
+  }catch{
+    status.textContent='아래 글을 선택해 복사하세요.';field.focus();field.select();
   }
-};
-
-async function load() {
-  try {
-    const response = await fetch('./data.json',{cache:'no-store'});
-    if (response.status === 404) {
-      $('update').textContent = '아직 자동 수집 파일이 게시되지 않았습니다.';
-      return;
+}
+async function loadLaw(){
+  try{
+    const res=await fetch('./data.json',{cache:'no-store'});
+    if(!res.ok)throw new Error();
+    const data=await res.json();
+    if(data.state==='setup'){
+      $('update').textContent='자동 수집 인증값(LAW_OC)이 연결되지 않았습니다.';return;
     }
-    if (!response.ok) throw new Error();
-    const data = await response.json();
-    if (data?.state === 'setup') {
-      $('update').textContent = '자동 수집 인증값(LAW_OC)이 연결되지 않았습니다.';
-      return;
-    }
-    if (data?.state !== 'ok' || !Array.isArray(data.records)) throw new Error();
-
-    feed = data;
-    records = data.records.filter(row => row && typeof row.title === 'string' &&
-      (row.tab === 'qa' || (row.tab === 'news' && row.format === 'amendment')))
-      .map(row => ({...row,auto:true}));
-
-    if (!Array.isArray(data.articleGroups)) {
-      $('update').textContent = '이전 수집 파일입니다. 조문 자료를 연결하려면 갱신 작업을 실행해 주세요.';
-      return;
-    }
-
-    groups = laws.flatMap(name => {
-      const g = data.articleGroups.find(item => item?.name === name && Array.isArray(item.rows));
-      if (!g) return [];
-      const rows = g.rows.filter(row => row && Number.isInteger(row.number) &&
-        Number.isInteger(row.branch) && typeof row.title === 'string' &&
-        typeof row.detail === 'string' && row.detail.trim()).map(row => ({
-        ...row,category:name,alias:name.startsWith('중대재해') ? '중대재해처벌법 중처법' : '',
-        meta:[g.effective && '법령 수집본 시행일 ' + g.effective,
-          row.effective && '조문 표시 시행일 ' + row.effective,
-          g.checked && '확인일 ' + g.checked,g.stale && '이전 수집본'].filter(Boolean).join(' · '),
-        links:[['국가법령정보센터 법령 원문',g.url || lawURL(name)]]
-      }));
-      return rows.length ? [{name,stale:!!g.stale,rows}] : [];
+    if(data.state!=='ok'||!Array.isArray(data.records))throw new Error();
+    feed=data;
+    records=data.records.filter(r=>r&&text(r.title)&&(r.tab==='qa'||(r.tab==='news'&&r.format==='amendment')))
+      .map(r=>({...r,auto:true}));
+    const listed=Array.isArray(data.articleGroups)?data.articleGroups:[];
+    groups=laws.flatMap(name=>{
+      const g=listed.find(x=>x?.name===name&&Array.isArray(x.rows));
+      if(!g)return [];
+      const rows=g.rows.filter(r=>r&&Number.isInteger(r.number)&&Number.isInteger(r.branch)&&text(r.title)&&text(r.detail))
+        .map(r=>({...r,category:name,alias:name.startsWith('중대재해')?'중대재해처벌법 중처법':'',
+          meta:[g.effective&&'법령 수집본 시행일 '+g.effective,r.effective&&'조문 표시 시행일 '+r.effective,
+            g.checked&&'확인일 '+g.checked,g.stale&&'이전 수집본'].filter(Boolean).join(' · '),
+          links:[['국가법령정보센터 법령 원문',urlOf(g.url,true)||lawURL(name)]]}));
+      return rows.length?[{name,stale:!!g.stale,rows}]:[];
     });
-
-    const time = new Date(data.updatedAt);
-    const stamp = data.updatedAt && Number.isFinite(time.getTime())
-      ? new Intl.DateTimeFormat('ko-KR',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Seoul'}).format(time) + ' (한국시간)'
-      : '시각 미확인';
-    const qa = records.filter(row => row.tab === 'qa');
-    $('update').textContent = `최근 확인 ${stamp} · 조문 갱신 ${groups.filter(g => !g.stale).length}/${laws.length}개 · 회시 본문 ${qa.filter(row => qaParts(row).length).length}/${qa.length}건`;
-  } catch {
-    $('update').textContent = '자동 수집 자료를 읽지 못했습니다. 기본 자료는 계속 볼 수 있습니다.';
-  } finally {
-    loading = false;
-    render();
-    renderSide();
+    const qa=records.filter(r=>r.tab==='qa');
+    $('update').textContent='최근 확인 '+displayDate(data.updatedAt)+' · 조문 갱신 '+
+      groups.filter(g=>!g.stale).length+'/'+laws.length+'개 · 회시 본문 '+qa.filter(r=>qaParts(r).length).length+'/'+qa.length+'건';
+  }catch{
+    $('update').textContent='자동 수집 자료를 읽지 못했습니다. 기본 자료는 계속 볼 수 있습니다.';
+  }finally{loading=false;render();renderSide();}
+}
+function dailyGroup(key,items){
+  const rows=(Array.isArray(items)?items:[]).flatMap(x=>{
+    const url=urlOf(x?.url);
+    return url&&text(x?.title)?[{url,title:x.title,source:text(x.source)}]:[];
+  });
+  $(key+'-count').textContent='· '+rows.length+'건';
+  $(key+'-list').replaceChildren(...(rows.length?rows.map(x=>{
+    const li=el('li'),a=anchor(x.title,x.url);
+    if(x.source)a.append(el('span',x.source,'meta'));
+    li.append(a);return li;
+  }):[el('li','게시된 기사가 없습니다.','meta')]));
+  return rows;
+}
+async function loadDaily(){
+  try{
+    const res=await fetch(DAILY,{cache:'no-store'});
+    if(!res.ok)throw new Error();
+    const data=await res.json();
+    if(!Array.isArray(data.safety)||!Array.isArray(data.econ))throw new Error();
+    const safety=dailyGroup('safety',data.safety),econ=dailyGroup('econ',data.econ);
+    $('daily-status').textContent=text(data.updated_at)?'뉴스 원본 업데이트: '+data.updated_at:'뉴스 원본의 업데이트 시각이 표시되지 않았습니다.';
+    const format=(title,rows)=>[title,...rows.map(x=>'✅'+x.title+'\n'+x.url)].join('\n\n');
+    dailyCopy=text(data.formatted_text).trim()||(safety.length||econ.length?
+      format('안전 관련 주요 뉴스',safety)+'\n\n'+format('경제·부동산·시사 주요 뉴스',econ):'');
+    $('daily-copy').disabled=!dailyCopy;
+  }catch{
+    $('daily-status').textContent='뉴스 자료를 불러오지 못했습니다. 위의 전체 보기에서 원본을 확인하세요.';
   }
 }
-
-function showVisitBadge() {
-  if (location.hostname !== 'mudd95.github.io' ||
-      !/^\/safetylibrary(?:\/(?:index\.html)?)?$/.test(location.pathname)) return;
-  const box = $('visits');
-  const img = new Image();
-  img.alt = '사이트 조회 배지: 오늘 / 누적';
-  img.referrerPolicy = 'no-referrer';
-  img.onerror = () => { box.textContent = '조회 수를 불러올 수 없습니다.'; };
-  const params = new URLSearchParams({
-    view:'today-total',label:'조회: 오늘 / 누적',color:'674c30',labelColor:'232321'
-  });
-  box.append(img);
-  box.hidden = false;
-  img.src = 'https://hits.sh/mudd95.github.io/safetylibrary.svg?' + params.toString();
+async function getPDF(url){
+  const ctrl=new AbortController();
+  const timer=setTimeout(()=>ctrl.abort(),18000);
+  try{
+    const res=await fetch(url,{signal:ctrl.signal,cache:'no-store'});
+    if(!res.ok)throw new Error();
+    return await res.arrayBuffer();
+  }finally{clearTimeout(timer);}
 }
-
-render();
-renderSide();
-load();
-showVisitBadge();
+function checkPDF(bytes){
+  const start=new Uint8Array(bytes.slice(0,1024));
+  if(!new TextDecoder().decode(start).includes('%PDF-'))throw new Error('PDF 형식 아님');
+  return bytes;
+}
+async function indexBook(file){
+  if(bookBusy)return;
+  bookBusy=true;$('book-load').disabled=true;$('book-file').disabled=true;
+  $('book-status').textContent='회시집 PDF를 불러오는 중입니다.';
+  let pdf,newURL='',newOwned=false;
+  try{
+    let bytes;
+    if(file){
+      bytes=checkPDF(await file.arrayBuffer());newURL=URL.createObjectURL(file);newOwned=true;
+    }else{
+      for(const url of [REPO_PDF,OFFICIAL_PDF]){
+        try{
+          bytes=checkPDF(await getPDF(url));newURL=url;break;
+        }catch{}
+      }
+      if(!bytes)throw new Error('다운로드 불가');
+    }
+    const lib=await import(PDFJS+'build/pdf.mjs');
+    lib.GlobalWorkerOptions.workerSrc=PDFJS+'build/pdf.worker.mjs';
+    pdf=await lib.getDocument({
+      data:new Uint8Array(bytes),cMapUrl:PDFJS+'cmaps/',cMapPacked:true,
+      standardFontDataUrl:PDFJS+'standard_fonts/',isEvalSupported:false
+    }).promise;
+    const pages=[];
+    let missed=0;
+    for(let p=1;p<=pdf.numPages;p++){
+      try{
+        const page=await pdf.getPage(p);
+        const content=await page.getTextContent();
+        const body=content.items.map(item=>typeof item.str==='string'?item.str+(item.hasEOL?'\n':' '):'').join('').trim();
+        page.cleanup();
+        if(body)pages.push({tab:'qa',book:true,page:p,title:'산업안전보건법 질의회시집 · PDF '+p+'쪽',
+          category:'고용노동부 질의회시집',meta:'2022년 5월 발간 · PDF 뷰어 쪽수',
+          detail:body,searchText:compact(body),links:[['고용노동부 공식 자료',BOOK]]});
+        else missed++;
+      }catch{missed++;}
+      if(p%20===0)$('book-status').textContent='회시집 검색 준비 중: '+p+' / '+pdf.numPages+'쪽';
+    }
+    if(!pages.length)throw new Error('추출 가능한 텍스트 없음');
+    if(ownedURL)URL.revokeObjectURL(ownedURL);
+    ownedURL=newOwned?newURL:'';
+    bookURL=newURL;bookPages=pages;
+    $('book-status').textContent='검색 준비 완료: '+pages.length+'쪽. 위 검색창에 검색어를 입력하세요.'+
+      (missed?' 텍스트가 없거나 읽지 못한 '+missed+'쪽은 제외했습니다.':'');
+    $('book-load').textContent='회시집 다시 불러오기';
+    if(!file)$('book-local').hidden=true;
+    resetResults();
+  }catch{
+    if(newOwned)URL.revokeObjectURL(newURL);
+    $('book-local').hidden=false;
+    $('book-status').textContent=(file?'선택한 파일의 텍스트를 읽지 못했습니다. 공식 PDF인지 확인해 주세요.':
+      'PDF를 자동으로 읽지 못했습니다. 공식 자료에서 PDF를 내려받은 뒤 아래에서 선택하세요.')+
+      (bookPages.length?' 앞서 불러온 결과는 유지합니다.':'');
+  }finally{
+    if(pdf)try{await pdf.destroy();}catch{}
+    bookBusy=false;$('book-load').disabled=false;$('book-file').disabled=false;
+  }
+}
+for(const name of laws){
+  const option=el('option',name);option.value=name;$('law-filter').append(option);
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>changeTab(b.dataset.tab)));
+window.addEventListener('hashchange',()=>{if(location.hash!=='#daily-briefing')changeTab(hashTab(),false);});
+$('search').addEventListener('input',resetResults);
+$('qa-filter').addEventListener('change',resetResults);
+$('law-filter').addEventListener('change',resetResults);
+$('reset').addEventListener('click',()=>{
+  $('search').value='';state[tab]='';
+  if(tab==='qa')$('qa-filter').value='';
+  if(tab==='articles')$('law-filter').value='';
+  resetResults();$('search').focus();
+});
+$('more').addEventListener('click',()=>{limit+=20;render();});
+$('all-news').addEventListener('click',()=>goNews(null));
+$('copy').addEventListener('click',()=>{
+  const value=[labels[tab],...matches.map(row=>[row.title,row.meta,row.summary,
+    ...(Array.isArray(row.links)?row.links.map(p=>Array.isArray(p)?urlOf(p[1],true):''):[])].filter(Boolean).join('\n'))].join('\n\n');
+  $('share').hidden=false;copyTo(value,$('copy-status'),$('share-text'));
+});
+$('daily-copy').addEventListener('click',()=>copyTo(dailyCopy,$('daily-copy-status'),$('daily-share')));
+$('book-source').href=BOOK;
+$('book-load').addEventListener('click',()=>indexBook());
+$('book-file').addEventListener('change',e=>{const file=e.target.files[0];e.target.value='';if(file)indexBook(file);});
+if(location.hostname==='mudd95.github.io'&&/^\/safetylibrary(?:\/(?:index\.html)?)?$/.test(location.pathname)){
+  const img=new Image();
+  img.alt='조회: 오늘 / 누적';img.referrerPolicy='no-referrer';
+  img.addEventListener('error',()=>$('visits').textContent='조회 수를 불러올 수 없습니다.');
+  $('visits').append(img);$('visits').hidden=false;
+  img.src='https://hits.sh/mudd95.github.io/safetylibrary.svg?view=today-total&label='+encodeURIComponent('조회: 오늘 / 누적')+'&color=674c30&labelColor=232321';
+}
+render();renderSide();loadLaw();loadDaily();
 </script>
 </body>
 </html>
