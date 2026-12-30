@@ -1,543 +1,244 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#102633">
-  <title>안전도구모음 | 산업안전보건 자료실</title>
-  <style>
-    :root {
-      --bg: #f0f5f5;
-      --paper: #fff;
-      --ink: #162e39;
-      --muted: #4d6570;
-      --line: #d6e3e3;
-      --green: #0e6350;
-      --mint: #a2f4d6;
-      --shadow: 0 16px 44px #163a4310;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
-    }
-
-    * { box-sizing: border-box; }
-    [hidden] { display: none !important; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-size: 16px;
-      line-height: 1.6;
-      word-break: keep-all;
-      overflow-wrap: anywhere;
-    }
-    button, input, textarea { font: inherit; }
-    button { cursor: pointer; }
-    button:disabled { cursor: default; opacity: .55; }
-    a { color: var(--green); text-underline-offset: 3px; }
-    :focus-visible { outline: 3px solid #087458; outline-offset: 3px; }
-    .wrap { width: min(1080px, calc(100% - 48px)); margin-inline: auto; }
-
-    .site-header { background: var(--paper); border-bottom: 1px solid var(--line); }
-    .topline {
-      min-height: 65px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px 14px;
-      padding-block: 8px;
-    }
-    .brand { display: inline-flex; align-items: center; gap: 10px; letter-spacing: -.04em; }
-    .mark {
-      display: grid;
-      place-items: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      background: #103a3e;
-      color: var(--mint);
-    }
-    .mark svg { width: 23px; height: 23px; }
-    .header-note { color: var(--muted); font-size: .82rem; }
-
-    .hero {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      margin: 28px 0 20px;
-      padding: clamp(25px, 5vw, 53px);
-      border: 1px solid #286061;
-      border-radius: 26px;
-      background: linear-gradient(112deg, #102633 20%, #153d48 73%, #115c53);
-      color: #fff;
-      box-shadow: 0 16px 36px #10263324;
-    }
-    .hero::after {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset: -195px -100px auto auto;
-      width: 430px;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: repeating-radial-gradient(circle, transparent 0 22px, #a2f4d62a 23px 24px);
-      pointer-events: none;
-    }
-    .kicker {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin: 0 0 8px;
-      color: var(--mint);
-      font-size: .79rem;
-      font-weight: 750;
-      letter-spacing: .07em;
-    }
-    .kicker::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(2.15rem, 7vw, 4rem);
-      line-height: 1.12;
-      letter-spacing: -.07em;
-    }
-    .lead { max-width: 36em; margin: 0; color: #e4f2f3; }
-    #update {
-      display: inline-block;
-      max-width: 100%;
-      margin: 18px 0 0;
-      padding: 7px 11px;
-      border: 1px solid #a2f4d65c;
-      border-radius: 10px;
-      background: #10263380;
-      color: #dcfaee;
-      font-size: .82rem;
-      line-height: 1.5;
-    }
-
-    .tabs {
-      display: inline-grid;
-      grid-template-columns: auto auto;
-      gap: 4px;
-      padding: 4px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: #e4edef;
-    }
-    button {
-      min-height: 44px;
-      padding: 7px 13px;
-      border: 1px solid #c0d2d5;
-      border-radius: 10px;
-      background: #fff;
-      color: var(--ink);
-      font-size: .875rem;
-      font-weight: 700;
-    }
-    .tabs button { padding-inline: 17px; border-color: transparent; background: transparent; color: var(--muted); }
-    .tabs button[aria-pressed="true"] {
-      border-color: #c9dedd;
-      background: #fff;
-      color: var(--green);
-      box-shadow: 0 2px 6px #173e4114;
-    }
-    .panel {
-      margin-top: 12px;
-      padding: clamp(16px, 3vw, 28px);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: var(--paper);
-      box-shadow: var(--shadow);
-    }
-    .panel h2 { margin: 0 0 12px; font-size: 1.25rem; letter-spacing: -.045em; }
-    .tools { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; }
-    .tools input {
-      width: 100%;
-      min-width: 0;
-      min-height: 48px;
-      padding: 8px 12px;
-      border: 1px solid #bdcfd4;
-      border-radius: 10px;
-      background: #f7fafb;
-      color: var(--ink);
-      font-size: 16px;
-    }
-    #reset { background: #f3f7f8; }
-    #copy { border-color: #0e5748; background: #0e5748; color: #fff; }
-    .count { margin: 17px 0 8px; color: var(--muted); font-size: .84rem; font-weight: 700; }
-
-    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
-    .card {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      padding: 17px 18px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: #fcfefe;
-    }
-    .card h3 { margin: 8px 0 5px; font-size: 1.08rem; line-height: 1.4; letter-spacing: -.035em; }
-    .card p { margin: 4px 0; }
-    .tag {
-      align-self: flex-start;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: #eef2f6;
-      color: #3c586b;
-      font-size: .76rem;
-      font-weight: 750;
-    }
-    .tag.auto { background: #e3f5ed; color: #155946; }
-    .meta { color: var(--muted); font-size: .85rem; }
-    .links { display: flex; flex-wrap: wrap; gap: 0 14px; font-size: .9rem; }
-    .card .links { margin-top: auto; padding-top: 4px; }
-    .links a { display: inline-flex; align-items: center; min-height: 44px; }
-    .empty {
-      grid-column: 1 / -1;
-      margin: 0;
-      padding: 20px;
-      border: 1px dashed #b6cdd1;
-      border-radius: 12px;
-      text-align: center;
-      color: var(--muted);
-    }
-    #share-box {
-      margin-top: 16px;
-      padding: 14px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: #f5faf8;
-    }
-    #copy-note { margin: 0 0 8px; }
-    #share-text {
-      display: block;
-      width: 100%;
-      min-height: 145px;
-      margin-top: 5px;
-      padding: 8px;
-      border: 1px solid #bdcfd4;
-      border-radius: 8px;
-      color: var(--ink);
-      background: #fff;
-      resize: vertical;
-    }
-    footer { padding: 18px 0 calc(20px + env(safe-area-inset-bottom)); color: var(--muted); font-size: .85rem; }
-    footer p { margin: 0; }
-
-    @media (hover: hover) {
-      .card:hover { border-color: #79ac9c; }
-      #copy:not(:disabled):hover { background: #0a463a; }
-      #reset:hover { background: #e6eef0; }
-    }
-    @media (max-width: 650px) {
-      .wrap { width: calc(100% - 28px); }
-      .topline { min-height: 54px; }
-      .hero { margin: 16px 0; padding: 25px 19px; border-radius: 18px; }
-      .hero::after { opacity: .55; }
-      .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .tabs button { padding-inline: 6px; }
-      .panel { padding: 14px; border-radius: 16px; }
-      .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .tools input { grid-column: 1 / -1; }
-      .cards { grid-template-columns: minmax(0, 1fr); }
-      .card { padding: 15px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102633">
+<title>안전도구모음 | 산업안전보건 자료실</title>
+<style>
+:root{color-scheme:light;--ink:#16323c;--sub:#49636b;--line:#d4e3e3;--green:#0d6250;--bg:#eff5f5;font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{width:min(1060px,calc(100% - 32px));margin:auto}
+header{border-bottom:1px solid var(--line);background:#fff}
+.brand{display:flex;align-items:center;gap:10px;min-height:60px;font-weight:800}
+.mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#103b3e;color:#a2f4d6}
+.hero{position:relative;isolation:isolate;overflow:hidden;margin:24px 0 17px;padding:clamp(22px,5vw,48px);border-radius:24px;background:linear-gradient(120deg,#102633,#174854 78%,#145e53);color:#fff}
+.hero:after{content:"";position:absolute;z-index:-1;top:-210px;right:-90px;width:430px;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 22px,#a2f4d633 23px 24px)}
+.kicker{margin:0;color:#a2f4d6;font-size:.82rem;font-weight:750;letter-spacing:.06em}
+h1{margin:3px 0 8px;font-size:clamp(2.1rem,7vw,3.75rem);line-height:1.15;letter-spacing:-.065em}
+.hero p{margin:5px 0}
+#update{display:inline-block;margin:14px 0 0;padding:5px 9px;border:1px solid #a2f4d66a;border-radius:9px;color:#e0faee;background:#10263388;font-size:.82rem}
+.tabs{display:inline-grid;grid-template-columns:1fr 1.4fr;gap:4px;padding:4px;background:#e2eded;border:1px solid var(--line);border-radius:14px}
+button,input,textarea{font:inherit}
+button{min-height:44px;padding:6px 12px;border:1px solid #b8cece;border-radius:10px;background:#fff;color:var(--ink);font-size:.875rem;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.tabs button{background:transparent;border-color:transparent}
+.tabs button[aria-pressed=true]{background:#fff;border-color:#c7dddd;color:var(--green)}
+.panel{margin:12px 0;padding:clamp(14px,3vw,25px);border:1px solid var(--line);border-radius:18px;background:#fff}
+h2{margin:0 0 10px;font-size:1.25rem}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+input,textarea{width:100%;min-width:0;padding:8px 11px;border:1px solid #b8cece;border-radius:10px;background:#f8fbfb;color:var(--ink)}
+input{min-height:48px;font-size:16px}
+#copy{background:#0d5447;color:#fff;border-color:#0d5447}
+#count,#notice{color:var(--sub);font-size:.86rem;margin:13px 0 8px}
+#notice:empty{display:none}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{display:flex;flex-direction:column;padding:16px;border:1px solid var(--line);border-radius:14px;background:#fbfdfd}
+.tag{align-self:flex-start;background:#edf2f4;color:#365365;border-radius:7px;padding:3px 8px;font-size:.75rem;font-weight:750}
+.tag.auto{background:#e0f4eb;color:#135747}
+h3{margin:8px 0 5px;font-size:1.1rem;line-height:1.4}
+.card p{margin:4px 0}
+.summary{white-space:pre-line}
+.meta{font-size:.83rem;color:var(--sub)}
+a,summary{color:var(--green);text-underline-offset:3px}
+summary{cursor:pointer;font-weight:700;padding:9px 0}
+.links{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:auto;font-size:.88rem}
+.links a{display:inline-flex;align-items:center;min-height:44px}
+.empty{grid-column:1/-1;margin:0;padding:17px;border:1px dashed var(--line);border-radius:12px;color:var(--sub)}
+#share{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#f6fbf9}
+textarea{display:block;min-height:120px;margin-top:5px;resize:vertical}
+footer{padding:5px 0 calc(18px + env(safe-area-inset-bottom));color:var(--sub);font-size:.85rem}
+:focus-visible{outline:3px solid #087458;outline-offset:3px}
+@media(max-width:650px){
+  .wrap{width:calc(100% - 26px)}
+  .hero{margin-top:14px;border-radius:18px}
+  .tabs{display:grid}
+  .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tools input{grid-column:1/-1}
+  .cards{grid-template-columns:minmax(0,1fr)}
+}
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap topline">
-      <strong class="brand">
-        <span class="mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2.5 20 6v5.5c0 4.1-3 7.5-8 10-5-2.5-8-5.9-8-10V6zM8.4 12l2.3 2.3 4.8-5"/>
-          </svg>
-        </span>
-        안전도구모음
-      </strong>
-      <span class="header-note">산업안전보건 실무 자료실</span>
+<header><div class="wrap brand"><span class="mark" aria-hidden="true">✓</span>안전도구모음</div></header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="top">
+    <p class="kicker">산업안전보건 실무 자료실</p>
+    <h1 id="top">안전도구모음</h1>
+    <p>바뀐 법령 내용을 확인하고, 필요한 회시는 공식 원문에서 찾아보세요.</p>
+    <p id="update" role="status">자동 수집 자료를 확인하는 중입니다.</p>
+  </section>
+  <nav class="tabs" aria-label="자료 메뉴">
+    <button type="button" data-tab="news" aria-pressed="true">관계법령 개정소식</button>
+    <button type="button" data-tab="qa" aria-pressed="false">회시 찾기</button>
+  </nav>
+  <section class="panel" aria-labelledby="title">
+    <h2 id="title">관계법령 개정소식</h2>
+    <div class="tools">
+      <input id="search" type="search" aria-label="자료 검색" placeholder="제목, 법령명, 키워드 검색">
+      <button id="reset" type="button">초기화</button>
+      <button id="copy" type="button" disabled>양식 그대로 복사</button>
     </div>
-  </header>
+    <p id="notice"></p>
+    <p id="count" role="status"></p>
+    <div id="share" hidden>
+      <p id="copy-status" role="status"></p>
+      <label for="share-text">공유용 텍스트</label>
+      <textarea id="share-text" readonly></textarea>
+    </div>
+    <div id="cards" class="cards"></div>
+    <noscript><p>자료를 보려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+  </section>
+  <footer>
+    개정 카드의 날짜는 법령 목록 기준입니다. 조문별 시행일과 사업장별 적용 기준은 개정문·부칙을 확인하세요.
+    <div class="links"><a href="https://www.law.go.kr/">국가법령정보센터</a><a href="https://www.moel.go.kr/">고용노동부</a><a href="https://www.kosha.or.kr/">안전보건공단</a></div>
+  </footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const labels = {news:'관계법령 개정소식',qa:'회시 찾기'};
+const law = 'https://www.law.go.kr/LSW/lsRvsDocListP.do?chrClsCd=010202&lsId=001766&lsRvsGubun=all';
+const decree = 'https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=288347&viewCls=lsRvsDocInfoR';
+const ministry = 'https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19675';
+const archive = [
+  {tab:'news',category:'안전보건공시',title:'안전보건 현황 공시제 도입',summary:'공시 대상, 공시 항목과 실제 제출 일정은 관련 법령과 공식 안내를 함께 확인하세요.',meta:'초판 안내 · 산업안전보건법 제10조의2',links:[['법률 개정문',law],['고용노동부 안내',ministry]]},
+  {tab:'news',category:'노동자 참여',title:'명예산업안전감독관 위촉 및 감독 참여',summary:'근로자대표 추천, 위촉 및 사업장 감독 참여에 관한 규정과 예외를 확인하세요.',meta:'초판 안내 · 산업안전보건법 제23조',links:[['법률 개정문',law]]},
+  {tab:'news',category:'위험성평가',title:'위험성평가 절차와 근로자 알림 규정 개정',summary:'근로자대표 참여, 근로자 알림, 개선대책 수립·이행 및 적용 시점을 확인하세요.',meta:'초판 안내 · 산업안전보건법 제36조 · 부칙 제2조',links:[['법률 개정문·부칙',law]]},
+  {tab:'news',category:'위험성평가',title:'위험성평가 과태료, 2027년·2028년 단계 적용',summary:'과태료 규정의 단계 적용 일정입니다. 사업장 규모와 건설업 공사금액 기준은 부칙과 별표 35를 확인하세요.',meta:'초판 안내 · 법률 제21374호 · 시행령 제36540호',links:[['법률 개정문·부칙',law],['시행령 개정문·별표',decree]]},
+  {tab:'news',category:'재해조사',title:'일부 산업재해 원인조사·개선계획 규정 적용',summary:'재해 발생일에 따른 적용례와 안전보건개선계획 대상 요건을 확인하세요.',meta:'초판 안내 · 산업안전보건법 제49조·제56조 · 부칙 제3조',links:[['법률 개정문·부칙',law],['고용노동부 안내',ministry]]},
+  {tab:'qa',category:'회시집',title:'산업안전보건법 질의회시집 (2022년 5월 발간)',summary:'2013~2021년 담당과 회신을 모은 자료집입니다. 첨부 PDF에서 검색할 수 있습니다.',meta:'고용노동부 산업안전보건정책과',links:[['발간 자료와 첨부 PDF','https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20220600122']]}
+];
 
-  <main class="wrap">
-    <section class="hero" aria-labelledby="page-title">
-      <p class="kicker">안전보건 자료 브리핑</p>
-      <h1 id="page-title">안전도구모음</h1>
-      <p class="lead">질의회시와 관계법령 개정소식을 검색하고 공식 원문을 확인하세요.</p>
-      <p id="update" role="status">자동 수집 자료가 있는지 확인하고 있습니다.</p>
-    </section>
+const tabFromHash = () => location.hash === '#qa' ? 'qa' : 'news';
+const norm = value => String(value ?? '').normalize('NFKC').toLowerCase();
+let tab = tabFromHash(), automatic = [], visible = [];
 
-    <nav class="tabs" aria-label="자료 메뉴">
-      <button type="button" data-tab="qa" aria-pressed="true">회시 찾기</button>
-      <button type="button" data-tab="news" aria-pressed="false">관계법령 개정소식</button>
-    </nav>
+function el(tag,text,cls) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
 
-    <section class="panel" aria-labelledby="section-title">
-      <h2 id="section-title">회시 찾기</h2>
-      <div class="tools">
-        <input id="search" type="search" aria-label="자료 검색" placeholder="제목, 주제, 키워드 검색">
-        <button id="reset" type="button">초기화</button>
-        <button id="copy" type="button" disabled>양식 그대로 복사</button>
-      </div>
-      <p id="count" class="count" role="status"></p>
-      <div id="cards" class="cards"></div>
-      <div id="share-box" hidden>
-        <p id="copy-note" role="status"></p>
-        <label for="share-text">공유용 텍스트</label>
-        <textarea id="share-text" readonly></textarea>
-      </div>
-      <noscript><p>자료를 검색하고 보려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
-    </section>
-
-    <footer>
-      <p>요약과 목록은 공식 원문을 대신하지 않습니다. 현장에 적용하기 전에는 조문과 부칙을 확인하세요.</p>
-      <div class="links">
-        <a href="https://www.law.go.kr/">국가법령정보센터</a>
-        <a href="https://www.moel.go.kr/">고용노동부</a>
-        <a href="https://www.kosha.or.kr/">한국산업안전보건공단</a>
-      </div>
-    </footer>
-  </main>
-
-  <script>
-    'use strict';
-
-    const $ = id => document.getElementById(id);
-    const labels = { qa: '회시 찾기', news: '관계법령 개정소식' };
-    const lawHome = 'https://www.law.go.kr/';
-    const amendment = lawHome + 'LSW/lsRvsDocListP.do?chrClsCd=010202&lsId=001766&lsRvsGubun=all';
-    const decree = lawHome + 'LSW/lsInfoP.do?lsiSeq=288347&viewCls=lsRvsDocInfoR';
-    const moelNews = 'https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19675';
-
-    const base = [
-      {
-        tab: 'qa', category: '회시집',
-        title: '산업안전보건법 질의회시집 (2022년 5월 발간)',
-        meta: '고용노동부 산업안전보건정책과 · 2022.06.03. 게시',
-        summary: '2013~2021년 담당과 회신을 모은 자료집입니다. 첨부 PDF의 목차나 검색 기능으로 확인할 수 있습니다.',
-        links: [['고용노동부 발간 자료와 첨부 PDF', 'https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20220600122']]
-      },
-      {
-        tab: 'news', category: '위험성평가',
-        title: '위험성평가 과태료, 2027년·2028년 단계 적용',
-        meta: '초판 안내 · 법률 제21374호 · 시행령 제36540호',
-        summary: '과태료 규정의 단계 적용 일정입니다. 위험성평가 의무 자체의 시작일과는 다릅니다. 사업장 규모와 건설업 공사금액 기준은 부칙과 별표 35를 확인하세요.',
-        links: [['법률 개정문·부칙', amendment], ['시행령 개정문·별표', decree]]
-      },
-      {
-        tab: 'news', category: '재해조사',
-        title: '일부 산업재해 원인조사·개선계획 규정 적용',
-        meta: '초판 안내 · 산업안전보건법 제49조·제56조 · 부칙 제3조',
-        summary: '재해 발생일에 따른 적용례와 안전보건개선계획 대상 사업장의 요건을 공식 원문에서 확인하세요.',
-        links: [['법률 개정문·부칙', amendment], ['고용노동부 안내', moelNews]]
-      },
-      {
-        tab: 'news', category: '안전보건공시',
-        title: '안전보건 현황 공시제 도입',
-        meta: '초판 안내 · 산업안전보건법 제10조의2',
-        summary: '공시 대상, 공시 항목과 실제 제출 일정은 관련 법령과 공식 안내를 함께 확인하세요.',
-        links: [['법률 개정문', amendment], ['고용노동부 안내', moelNews]]
-      },
-      {
-        tab: 'news', category: '노동자 참여',
-        title: '명예산업안전감독관 위촉 및 감독 참여',
-        meta: '초판 안내 · 산업안전보건법 제23조',
-        summary: '근로자대표 추천, 위촉 및 사업장 감독 참여에 관한 규정과 예외를 확인하세요.',
-        links: [['법률 개정문', amendment]]
-      },
-      {
-        tab: 'news', category: '위험성평가',
-        title: '위험성평가 절차와 근로자 알림 규정 개정',
-        meta: '초판 안내 · 산업안전보건법 제36조 · 부칙 제2조',
-        summary: '근로자대표 참여, 근로자 알림, 개선대책 수립·이행 및 적용 시점을 확인하세요.',
-        links: [['법률 개정문·부칙', amendment]]
+function safeLinks(links) {
+  if (!Array.isArray(links)) return [];
+  const result = [];
+  for (const pair of links) {
+    if (!Array.isArray(pair) || typeof pair[0] !== 'string' || typeof pair[1] !== 'string') continue;
+    try {
+      const u = new URL(pair[1]);
+      if (u.protocol === 'https:' && !u.username && !u.password && !u.port &&
+          /^([a-z0-9-]+\.)*(law\.go\.kr|moel\.go\.kr|kosha\.or\.kr)$/i.test(u.hostname)) {
+        result.push([pair[0],u.href]);
       }
-    ];
+    } catch {}
+  }
+  return result;
+}
 
-    const officialHost = /^(?:[a-z0-9-]+\.)*(?:law\.go\.kr|moel\.go\.kr|kosha\.or\.kr)$/i;
-    const tabButtons = document.querySelectorAll('[data-tab]');
-    const tabFromHash = () => location.hash === '#news' ? 'news' : 'qa';
-
-    let tab = tabFromHash();
-    let automatic = [];
-    let visible = [];
-
-    function element(tag, text, className) {
-      const node = document.createElement(tag);
-      if (text !== undefined) node.textContent = text;
-      if (className) node.className = className;
-      return node;
+function render() {
+  $('title').textContent = labels[tab];
+  document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.tab === tab)));
+  $('notice').textContent = tab === 'news'
+    ? '새 개정은 위에, 기존 주제별 안내는 아래에 표시합니다. 법령 이름만 있는 목록 카드는 표시하지 않습니다.'
+    : '';
+  const terms = norm($('search').value).trim().split(/\s+/).filter(Boolean);
+  visible = [...automatic,...archive].filter(r => r.tab === tab &&
+    terms.every(t => norm([r.title,r.category,r.meta,r.summary,r.detail].join(' ')).includes(t)));
+  $('count').textContent = `검색 결과 ${visible.length}건`;
+  $('copy').disabled = !visible.length;
+  $('share').hidden = true;
+  const cards = $('cards');
+  cards.replaceChildren();
+  if (!visible.length) cards.append(el('p','검색 결과가 없습니다. 검색어를 줄여 보세요.','empty'));
+  for (const r of visible) {
+    const card = el('article','','card');
+    card.append(
+      el('span',`${r.automatic ? (r.tab === 'news' ? '자동 수집 · 개정 내용' : '자동 수집 · 회시') : '기본 자료 · ' + r.category}`,r.automatic ? 'tag auto' : 'tag'),
+      el('h3',r.title)
+    );
+    if (r.summary) card.append(el('p',r.summary,'summary'));
+    if (r.meta) card.append(el('p',r.meta,'meta'));
+    if (r.detail) {
+      const more = el('details');
+      more.append(el('summary','공식 주요내용 더 보기'),el('p',r.detail,'summary'));
+      card.append(more);
     }
-
-    function cleanLinks(links) {
-      if (!Array.isArray(links)) return [];
-      const result = [];
-      for (const item of links) {
-        if (!Array.isArray(item) || typeof item[0] !== 'string' || typeof item[1] !== 'string') continue;
-        try {
-          const url = new URL(item[1]);
-          if (url.protocol === 'https:' && officialHost.test(url.hostname) && !url.username && !url.password && !url.port) {
-            result.push([item[0], url.href]);
-          }
-        } catch {
-          // 올바르지 않은 주소는 표시하지 않습니다.
-        }
-      }
-      return result;
+    const links = el('div','','links');
+    for (const [label,href] of safeLinks(r.links)) {
+      const a = el('a',label + ' ↗');
+      a.href = href;
+      links.append(a);
     }
+    if (links.childElementCount) card.append(links);
+    cards.append(card);
+  }
+}
 
-    function normalize(value) {
-      return String(value ?? '').normalize('NFKC').toLowerCase();
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
+  if (b.dataset.tab !== tab) location.hash = b.dataset.tab;
+});
+addEventListener('hashchange',() => {
+  tab = tabFromHash();
+  $('search').value = '';
+  render();
+});
+$('search').oninput = render;
+$('reset').onclick = () => {$('search').value = '';render();$('search').focus();};
+$('copy').onclick = async () => {
+  const text = [`[안전도구모음] ${labels[tab]}`, ...visible.map((r,i) =>
+    [`${i+1}. ${r.title}`,r.meta,r.detail || r.summary,...safeLinks(r.links).map(([label,href]) => `${label}: ${href}`)]
+      .filter(Boolean).join('\n'))].join('\n\n');
+  $('share-text').value = text;
+  $('share').hidden = false;
+  try {
+    await navigator.clipboard.writeText(text);
+    $('copy-status').textContent = '현재 검색 결과를 복사했습니다.';
+  } catch {
+    $('copy-status').textContent = '아래 글을 선택해 복사하세요.';
+    $('share-text').focus();
+    $('share-text').select();
+  }
+};
+
+async function load() {
+  try {
+    const response = await fetch('./data.json',{cache:'no-store'});
+    if (response.status === 404) {
+      $('update').textContent = '아직 자동 수집 파일이 게시되지 않았습니다.';
+      return;
     }
-
-    function render() {
-      $('section-title').textContent = labels[tab];
-      for (const button of tabButtons) {
-        button.setAttribute('aria-pressed', String(button.dataset.tab === tab));
-      }
-
-      const terms = normalize($('search').value).trim().split(/\s+/).filter(Boolean);
-      visible = [...automatic, ...base].filter(row => {
-        const searchable = normalize([row.title, row.category, row.summary, row.meta].join(' '));
-        return row.tab === tab && terms.every(term => searchable.includes(term));
-      });
-
-      $('count').textContent = `검색 결과 ${visible.length}건`;
-      $('copy').disabled = visible.length === 0;
-      $('share-box').hidden = true;
-      $('cards').replaceChildren();
-
-      if (!visible.length) {
-        $('cards').append(element('p', '검색 결과가 없습니다. 검색어를 줄여 보세요.', 'empty'));
-        return;
-      }
-
-      const fragment = document.createDocumentFragment();
-      for (const row of visible) {
-        const card = element('article', undefined, 'card');
-        const badge = `${row.automatic ? '자동 수집' : '기본 자료'} · ${row.category}`;
-        card.append(
-          element('span', badge, row.automatic ? 'tag auto' : 'tag'),
-          element('h3', row.title)
-        );
-
-        if (row.summary) card.append(element('p', row.summary));
-        if (row.meta) card.append(element('p', row.meta, 'meta'));
-
-        const links = element('div', undefined, 'links');
-        for (const [label, url] of cleanLinks(row.links)) {
-          const link = element('a', label + ' ↗');
-          link.href = url;
-          links.append(link);
-        }
-        if (links.childElementCount) card.append(links);
-        fragment.append(card);
-      }
-      $('cards').append(fragment);
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    if (data.state === 'setup') {
+      $('update').textContent = '자동 수집 인증값(LAW_OC)이 연결되지 않았습니다.';
+      return;
     }
-
-    function switchTab(next) {
-      if (next === tab) return;
-      tab = next;
-      $('search').value = '';
-      render();
+    if (data.state !== 'ok' || !Array.isArray(data.records)) throw new Error();
+    automatic = data.records
+      .filter(r => r && typeof r.title === 'string' && (r.tab === 'qa' || (r.tab === 'news' && r.format === 'amendment')))
+      .map(r => ({...r,automatic:true}));
+    if (data.format !== 'amendment-v1') {
+      $('update').textContent = '새 자동 갱신 작업을 실행하면 개정 내용 카드가 연결됩니다.';
+    } else {
+      const time = new Date(data.updatedAt);
+      const at = Number.isFinite(time.getTime()) ? new Intl.DateTimeFormat('ko-KR',{
+        dateStyle:'short',timeStyle:'short',timeZone:'Asia/Seoul'
+      }).format(time) + ' (한국시간)' : '시각 미확인';
+      const n = automatic.filter(r => r.tab === 'news').length;
+      const skipped = Number.isInteger(data.skipped) && data.skipped > 0 ? ` · 본문 확인 불가 ${data.skipped}건 제외` : '';
+      $('update').textContent = `최근 확인 ${at} · ${n ? `자동 개정 카드 ${n}건` : '표시할 새 개정 카드 없음'}${skipped}`;
     }
-
-    for (const button of tabButtons) {
-      button.addEventListener('click', () => {
-        const next = button.dataset.tab;
-        if (next === tab) return;
-        location.hash = next;
-        switchTab(next);
-      });
-    }
-
-    window.addEventListener('hashchange', () => switchTab(tabFromHash()));
-    $('search').addEventListener('input', render);
-    $('reset').addEventListener('click', () => {
-      $('search').value = '';
-      render();
-      $('search').focus();
-    });
-
-    $('copy').addEventListener('click', async () => {
-      const text = [
-        `[안전도구모음] ${labels[tab]}`,
-        ...visible.map((row, index) => [
-          `${index + 1}. ${row.title}`,
-          row.meta,
-          row.summary,
-          ...cleanLinks(row.links).map(([label, url]) => `${label}: ${url}`)
-        ].filter(Boolean).join('\n'))
-      ].join('\n\n');
-
-      $('share-text').value = text;
-      $('share-box').hidden = false;
-      $('copy-note').textContent = '';
-
-      try {
-        await navigator.clipboard.writeText(text);
-        $('copy-note').textContent = '현재 검색 결과를 복사했습니다.';
-      } catch {
-        $('copy-note').textContent = '아래 글을 선택해 복사하세요. 휴대폰에서는 글을 길게 누르면 복사 메뉴를 열 수 있습니다.';
-        $('share-text').focus();
-        $('share-text').select();
-      }
-    });
-
-    async function loadAutomatic() {
-      try {
-        const response = await fetch('./data.json', { cache: 'no-store' });
-
-        if (response.status === 404) {
-          $('update').textContent = '기본 자료 표시 중 · 아직 게시된 자동 수집 파일이 없습니다.';
-          return;
-        }
-
-        if (!response.ok) throw new Error('수집 파일을 읽지 못했습니다.');
-        const data = await response.json();
-
-        if (data && data.state === 'setup') {
-          $('update').textContent = '기본 자료 표시 중 · 자동 수집 인증값(LAW_OC)이 아직 연결되지 않았습니다.';
-          return;
-        }
-
-        if (!data || data.state !== 'ok' || !Array.isArray(data.records)) {
-          throw new Error('수집 파일 형식이 다릅니다.');
-        }
-
-        automatic = data.records.filter(row =>
-          row && (row.tab === 'qa' || row.tab === 'news') &&
-          typeof row.title === 'string' && row.title.trim()
-        ).map(row => ({
-          tab: row.tab,
-          title: row.title,
-          category: typeof row.category === 'string' ? row.category : '공식 목록',
-          meta: typeof row.meta === 'string' ? row.meta : '',
-          summary: typeof row.summary === 'string' ? row.summary : '',
-          links: cleanLinks(row.links),
-          automatic: true
-        }));
-
-        const qaCount = automatic.filter(row => row.tab === 'qa').length;
-        const newsCount = automatic.filter(row => row.tab === 'news').length;
-        const time = typeof data.updatedAt === 'string' ? new Date(data.updatedAt) : null;
-        const stamp = time && Number.isFinite(time.getTime())
-          ? '최근 자동 수집: ' + new Intl.DateTimeFormat('ko-KR', {
-              dateStyle: 'medium',
-              timeStyle: 'short',
-              timeZone: 'Asia/Seoul'
-            }).format(time) + ' (한국시간)'
-          : '자동 수집 목록 연결됨';
-
-        $('update').textContent = `${stamp} · 회시 ${qaCount}건 · 법령 ${newsCount}건`;
-        render();
-      } catch {
-        $('update').textContent = '자동 수집 파일을 읽지 못했습니다. 기본 자료만 표시합니다.';
-      }
-    }
-
     render();
-    loadAutomatic();
-  </script>
+  } catch {
+    $('update').textContent = '자동 수집 자료를 읽지 못해 기본 자료만 표시합니다.';
+  }
+}
+render();
+load();
+</script>
 </body>
 </html>
